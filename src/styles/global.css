@@ -1,0 +1,147 @@
+:root {
+  /* Colors (from Figma) */
+  --bg: #08090c;
+  --surface: #121417;
+  --surface-deep: #07080a;
+  --text: #f2f4f8;
+  --text-soft: #cdd5e4;
+  --text-muted: #b5bdca;
+  --text-body: rgba(205, 213, 228, 0.85);
+  --placeholder: rgba(181, 189, 202, 0.6);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --blue-top: #4d8dff;
+  --blue-bottom: #1e5be6;
+  --live: #3ddc84;
+
+  /* Type */
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+  --font-quote: 'Urbanist', sans-serif;
+
+  --container: 1280px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-width: 1920px;
+  background: var(--bg) url('/images/bg/site-texture.png') center / cover no-repeat fixed;
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+img, video { display: block; }
+a { color: inherit; text-decoration: none; }
+p, h1, h2, h3 { margin: 0; }
+button, input, textarea { font: inherit; }
+
+.container { width: var(--container); margin: 0 auto; position: relative; }
+
+:focus-visible { outline: 2px solid var(--blue-top); outline-offset: 3px; border-radius: 8px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 12px;
+  font: 600 16px/24px var(--font-body);
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), filter 0.25s var(--ease);
+}
+.btn::before { /* subtle dotted texture from the design */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1px);
+  background-size: 6px 6px;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 75%);
+          mask-image: linear-gradient(to bottom, #000, transparent 75%);
+}
+.btn svg { width: 20px; height: 20px; transition: transform 0.25s var(--ease); }
+.btn:hover { transform: translateY(-1px); }
+.btn:hover svg { transform: translate(2px, -2px); }
+.btn:active { transform: translateY(0); }
+
+.btn--primary {
+  color: #fff;
+  border: 1px solid rgba(143, 184, 255, 0.35);
+  background: linear-gradient(to bottom, var(--blue-top), var(--blue-bottom));
+}
+.btn--primary:hover { filter: brightness(1.08); box-shadow: 0 6px 18px rgba(30, 91, 230, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28); }
+
+.btn--secondary {
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(to bottom, #30343b, #111316);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.btn--secondary:hover { filter: brightness(1.15); }
+
+/* ---------- Tags ---------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--surface-deep);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+  color: var(--text-muted);
+  font: 600 14px/1.46 var(--font-body);
+  white-space: nowrap;
+}
+.tag__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--live); box-shadow: 0 0 6px var(--live); }
+
+/* ---------- Motion (inspired by the Star Cineplex intro) ----------
+   Only applied when JS runs (html.js), so content never stays hidden. */
+.is-hidden { display: none !important; }
+
+/* Hero sequence: fade + rise + blur clearing, triggered by html.hero-in */
+.js .seq {
+  opacity: 0;
+  transform: translateY(var(--y, 16px));
+  filter: blur(6px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), filter 0.9s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+.js .seq--fade { transform: none; filter: none; transition: opacity 1.8s var(--ease); }
+.js.hero-in .seq { opacity: 1; transform: none; filter: none; }
+
+/* Word-by-word: each word goes from blurred and faded to sharp */
+.js .split .w {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(0.25em);
+  transition: opacity 0.8s var(--ease), filter 0.8s var(--ease), transform 0.8s var(--ease);
+  transition-delay: calc(var(--d, 0ms) + var(--i, 0) * 55ms);
+}
+.js.hero-in .hero .split .w,
+.js .intro.play .split .w,
+.js .split.is-visible .w { opacity: 1; filter: none; transform: none; }
+
+/* Scroll reveal: fade up with soft blur, staggered with --d */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), filter 0.9s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+.js .reveal.is-visible { opacity: 1; transform: none; filter: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .seq, .js .reveal, .js .split .w { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+}

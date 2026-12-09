@@ -1,0 +1,49 @@
+# Decap CMS – edit homepage content at http://localhost:4321/admin/
+# Locally: run "npm run cms" in a second terminal (no login needed).
+local_backend: true
+backend:
+  name: git-gateway
+  branch: main
+media_folder: public/images/projects
+public_folder: /images/projects
+
+collections:
+  - name: homepage
+    label: Homepage
+    files:
+      - name: projects
+        label: Projects
+        file: src/data/projects.json
+        fields:
+          - label: Projects
+            name: projects
+            widget: list
+            summary: "{{fields.name}} · {{fields.category}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Tags, name: tags, widget: list, hint: "Shown as chips on the card" }
+              - { label: Filter category, name: category, widget: select, options: [Dashboard, Mobile App, Landing page] }
+              - { label: "Card background (export at 2x: 1220×1040)", name: background, widget: image }
+              - { label: "Mockup (transparent PNG, export at 2x)", name: mockup, widget: image }
+              - { label: "Mockup width in px (as in Figma, 1x)", name: mockupWidth, widget: number, value_type: int }
+              - { label: "Mockup top in px (distance from card top)", name: mockupTop, widget: number, value_type: int }
+              - { label: "Mockup left in px (leave empty to center)", name: mockupLeft, widget: number, value_type: int, required: false }
+              - { label: "Old flat preview (optional fallback)", name: fallback, widget: image, required: false }
+              - { label: Link, name: link, widget: string, default: "#" }
+              - { label: Show Live badge, name: live, widget: boolean, default: false }
+      - name: experience
+        label: Experience
+        file: src/data/experience.json
+        fields:
+          - label: Jobs
+            name: jobs
+            widget: list
+            summary: "{{fields.role}} @ {{fields.company}}"
+            fields:
+              - { label: Logo letter, name: letter, widget: string }
+              - { label: Role, name: role, widget: string }
+              - { label: Company, name: company, widget: string }
+              - { label: Location, name: location, widget: string }
+              - { label: Dates, name: dates, widget: string }
+              - { label: Summary, name: summary, widget: text }
+              - { label: Tags, name: tags, widget: list }

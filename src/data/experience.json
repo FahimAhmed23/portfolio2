@@ -1,0 +1,22 @@
+{
+  "jobs": [
+    {
+      "letter": "A",
+      "role": "UI/UX Designer",
+      "company": "Antopolis",
+      "location": "Niketan, Dhaka, Bangladesh",
+      "dates": "May 2025 – Present",
+      "summary": "Designed multi-role web products that turn complex operations into clear workflows, from cash-in-transit security (Elite Force) to real estate sales (Regent Town). Built a design system with 15 core components and 200+ variants, and work closely with developers for dev-ready handoff.",
+      "tags": ["Elite Force", "Regent Town", "ClerkStop", "Tanjil Ahmed"]
+    },
+    {
+      "letter": "L",
+      "role": "UI/UX Designer Intern",
+      "company": "Levant IT Solution",
+      "location": "Remote",
+      "dates": "Apr 2024 – Sep 2024",
+      "summary": "Designed a POS system with a simpler checkout flow for cashiers, and eCommerce layouts with clearer product display and shopping flows for smoother browsing and buying.",
+      "tags": ["POS System", "eCommerce"]
+    }
+  ]
+}

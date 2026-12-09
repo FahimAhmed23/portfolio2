@@ -1,0 +1,10 @@
+{
+  "projects": [
+    { "name": "DocTalk", "tags": ["Healthcare", "Mobile & web"], "category": "Mobile App", "background": "/images/projects/doctalk-bg.png", "mockup": "/images/projects/doctalk-mockup.png", "mockupWidth": 802, "mockupTop": 43, "mockupLeft": -90, "fallback": "/images/projects/doctalk.webp", "link": "#", "live": false },
+    { "name": "Regent Town", "tags": ["Real estate", "CRM"], "category": "Dashboard", "background": "/images/projects/regent-town-bg.png", "mockup": "/images/projects/regent-town-mockup.png", "mockupWidth": 550, "mockupTop": 56, "mockupLeft": null, "fallback": "/images/projects/regent-town.webp", "link": "#", "live": false },
+    { "name": "Bangladesh e-Visa", "tags": ["Government", "Redesign"], "category": "Landing page", "background": "/images/projects/bd-evisa-bg.png", "mockup": "/images/projects/bd-evisa-mockup.png", "mockupWidth": 552, "mockupTop": 63, "mockupLeft": null, "fallback": "/images/projects/bd-evisa.webp", "link": "#", "live": false },
+    { "name": "AeroAssist", "tags": ["Travel", "Mobile app"], "category": "Mobile App", "background": "/images/projects/aeroassist-bg.png", "mockup": "/images/projects/aeroassist-mockup.png", "mockupWidth": 711, "mockupTop": 85, "mockupLeft": null, "fallback": "/images/projects/aeroassist.webp", "link": "#", "live": false },
+    { "name": "Star Cineplex", "tags": ["Entertainment", "Website"], "category": "Landing page", "background": "/images/projects/star-cineplex-bg.png", "mockup": "/images/projects/star-cineplex-mockup.png", "mockupWidth": 550, "mockupTop": 65, "mockupLeft": null, "fallback": "/images/projects/star-cineplex.webp", "link": "#", "live": true },
+    { "name": "Rakhaal", "tags": ["Agriculture", "SaaS"], "category": "Dashboard", "background": "/images/projects/rakhaal-bg.png", "mockup": "/images/projects/rakhaal-mockup.png", "mockupWidth": 550, "mockupTop": 64, "mockupLeft": null, "fallback": "/images/projects/rakhaal.webp", "link": "#", "live": false }
+  ]
+}
