@@ -1,6 +1,6 @@
 ---
 // Small inline icon set used on the homepage.
-interface Props { name: 'arrow' | 'clock' | 'mail' | 'linkedin' | 'behance'; size?: number }
+interface Props { name: 'arrow' | 'back' | 'clock' | 'mail' | 'linkedin' | 'behance' | 'figma'; size?: number }
 const { name, size = 20 } = Astro.props;
 ---
 {name === 'arrow' && (
@@ -17,4 +17,10 @@ const { name, size = 20 } = Astro.props;
 )}
 {name === 'behance' && (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h4.75a2.75 2.75 0 0 1 0 5.5H3V6.5ZM3 12h5.25a2.75 2.75 0 0 1 0 5.5H3V12ZM15 7.5h5M14 14h7a3.5 3.5 0 1 0-1 2.5"/></svg>
+)}
+{name === 'back' && (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+)}
+{name === 'figma' && (
+  <svg width={size} height={size} viewBox="0 0 24 36" aria-hidden="true"><path fill="#F24E1E" d="M6 12h6V0H6a6 6 0 0 0 0 12Z"/><path fill="#FF7262" d="M12 0h6a6 6 0 0 1 0 12h-6V0Z"/><path fill="#A259FF" d="M6 24h6V12H6a6 6 0 0 0 0 12Z"/><path fill="#1ABCFE" d="M12 18a6 6 0 1 1 12 0 6 6 0 0 1-12 0Z"/><path fill="#0ACF83" d="M6 36a6 6 0 0 0 6-6v-6H6a6 6 0 0 0 0 12Z"/></svg>
 )}

@@ -1,0 +1,86 @@
+---
+import Icon from './Icon.astro';
+interface Props { animate?: boolean }
+const { animate = false } = Astro.props;
+const links = [
+  { label: 'Projects', href: '/#work' },
+  { label: 'View CV', href: '/Fahim-Ahmed-CV.pdf', newTab: true },
+  { label: 'Contact', href: '#contact' },
+];
+---
+<!-- Stays at the top while scrolling; gets a blurred background once the page moves -->
+<header class="topbar-wrap" id="topbar">
+  <div class:list={['topbar', 'container', animate ? 'seq' : 'reveal']} style="--y:-18px">
+    <p class="topbar__time"><Icon name="clock" /><span id="dhaka-time">--:-- in Dhaka, Bangladesh</span></p>
+    <nav class="topbar__nav" aria-label="Main">
+      {links.map((l) => <a href={l.href} {...(l.newTab ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a>)}
+    </nav>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile menu (phones only) -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <nav aria-label="Main">
+    {links.map((l, i) => <a href={l.href} style={`--i:${i}`} {...(l.newTab ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a>)}
+  </nav>
+</div>
+
+<style>
+  .topbar-wrap {
+    position: sticky; top: 0; z-index: 51;
+    padding: 20px 0;
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease), backdrop-filter 0.35s var(--ease);
+  }
+  :global(html.is-scrolled) .topbar-wrap {
+    background-color: rgba(8, 9, 12, 0.55);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+            backdrop-filter: blur(16px) saturate(140%);
+    border-bottom-color: var(--line);
+  }
+  .topbar { display: flex; align-items: center; justify-content: space-between; color: var(--text-soft); font: 500 var(--fs-body) var(--font-body); }
+  .topbar__time { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+  .topbar__nav { display: flex; gap: 40px; }
+  .topbar__nav a { transition: color 0.2s; }
+  .topbar__nav a:hover { color: #fff; }
+
+  .menu-btn { display: none; }
+  .mobile-menu { display: none; }
+
+  @media (max-width: 1023px) { .topbar__nav { gap: 28px; } }
+
+  @media (max-width: 767px) {
+    .topbar-wrap { padding: 10px 0; }
+    .topbar__nav { display: none; }
+    .menu-btn {
+      display: grid; place-content: center; gap: 6px;
+      width: 44px; height: 44px; margin-right: -10px; padding: 0;
+      background: none; border: 0; color: var(--text); cursor: pointer;
+    }
+    .menu-btn span { display: block; width: 22px; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform 0.35s var(--ease); }
+    :global(html.menu-open) .menu-btn span:first-child { transform: translateY(3.75px) rotate(45deg); }
+    :global(html.menu-open) .menu-btn span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+    /* while the menu is open the bar sits on the menu's own backdrop */
+    :global(html.menu-open) .topbar-wrap { background-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom-color: transparent; }
+
+    .mobile-menu {
+      display: flex; align-items: center; position: fixed; inset: 0; z-index: 50;
+      padding: 0 var(--gutter);
+      background: rgba(8, 9, 12, 0.92); backdrop-filter: blur(16px);
+      opacity: 0; visibility: hidden; transition: opacity 0.4s var(--ease), visibility 0.4s;
+    }
+    .mobile-menu nav { display: flex; flex-direction: column; gap: 20px; }
+    .mobile-menu a {
+      font: 500 36px/1.1 var(--font-display); letter-spacing: -1px; color: var(--text);
+      opacity: 0; filter: blur(8px); transform: translateY(16px);
+      transition: opacity 0.6s var(--ease), filter 0.6s var(--ease), transform 0.6s var(--ease);
+      transition-delay: calc(var(--i) * 60ms);
+    }
+    :global(html.menu-open) .mobile-menu { opacity: 1; visibility: visible; }
+    :global(html.menu-open) .mobile-menu a { opacity: 1; filter: none; transform: none; transition-delay: calc(100ms + var(--i) * 60ms); }
+    :global(html.menu-open) { overflow: hidden; }
+  }
+</style>

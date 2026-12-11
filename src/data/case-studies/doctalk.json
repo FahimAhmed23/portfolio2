@@ -1,0 +1,259 @@
+{
+  "slug": "doctalk",
+  "title": "Designing a connected care experience for DocTalk",
+  "summary": "A telemedicine platform for Bangladesh where patients can book a doctor consultation and order medicine. Three role-specific apps share one design system.",
+  "meta": [
+    {
+      "label": "Role",
+      "value": "UI/UX Designer"
+    },
+    {
+      "label": "Sector",
+      "value": "Digital health"
+    },
+    {
+      "label": "Platform",
+      "value": "Mobile & web"
+    },
+    {
+      "label": "Scope",
+      "value": "Three connected apps"
+    }
+  ],
+  "cover": {
+    "src": "/images/case-studies/doctalk/doctalkimages/cover.png",
+    "w": 1280,
+    "h": 720,
+    "alt": "DocTalk patient app screens"
+  },
+  "visuals": {
+    "video-call": {
+      "type": "image",
+      "src": "/images/case-studies/doctalk/doctalkimages/video-call.png",
+      "w": 75,
+      "h": 48
+    },
+    "capsule": {
+      "type": "capsule"
+    },
+    "three-apps": {
+      "type": "apps"
+    }
+  },
+  "sections": [
+    {
+      "type": "statement",
+      "tag": "Project overview",
+      "sentence": "DocTalk is a **telemedicine app** {video-call} where people in Bangladesh can see a doctor by video and **get medicine delivered** {capsule} to their door.",
+      "large": true
+    },
+    {
+      "type": "problemSolution",
+      "tag": "Problem & Solution",
+      "sentence": "Patients in Bangladesh didn't know **which doctor to see,** couldn't be sure **a doctor was real** and had to **search for every medicine** one by one. Admins had **too much to watch.** DocTalk gives each person **one clear next step.**",
+      "problems": [
+        "Patients didn't know which doctor to see, especially when they only had a symptom.",
+        "Patients couldn't tell if a doctor on the app was real and qualified.",
+        "Admins had approvals, late orders, refunds and stock problems to watch at once.",
+        "Patients had to search for every medicine on their prescription one by one.",
+        "Patients, doctors and admins each needed different details about the same appointment or order."
+      ],
+      "solutions": [
+        "Patients can find a doctor by name, speciality or just a symptom, right from the home screen.",
+        "An admin checks every doctor's BMDC licence before they can see patients.",
+        "Admins start with one \"Needs your attention\" list instead of checking every page.",
+        "Patients order medicine straight from their prescription, with quantities already filled in.",
+        "Each app shows the same appointment or order with only the details that person needs."
+      ],
+      "image": {
+        "src": "/images/case-studies/doctalk/doctalkimages/problem-solution.png",
+        "w": 640,
+        "h": 1116,
+        "alt": "Upcoming appointment and pharmacy screens"
+      }
+    },
+    {
+      "type": "role",
+      "tag": "My role",
+      "sentence": "I designed **all three apps** {three-apps} on my own, from the first wireframe to **157 final screens.**",
+      "facts": [
+        {
+          "label": "Role",
+          "value": "Solo UI/UX Designer"
+        },
+        {
+          "label": "Timeline",
+          "value": "Jul – Oct 2026"
+        },
+        {
+          "label": "Platforms",
+          "value": "Mobile + Desktop"
+        },
+        {
+          "label": "Status",
+          "value": "Built · in client review"
+        }
+      ],
+      "constraintsTitle": "What I designed around",
+      "constraints": [
+        "Every decision came from the client's brief and how people in Bangladesh already use apps.",
+        "Payments had to work with bKash and cash on delivery.",
+        "Medicine leaves the app with Pathao or Steadfast couriers, but patients still need to know where it is.",
+        "Doctors must be BMDC-registered, so they're verified before they can see patients."
+      ]
+    },
+    {
+      "type": "flows",
+      "tag": "Key flows",
+      "sentence": "Four moments where a **design decision** changed what someone does next.",
+      "items": [
+        {
+          "tag": "Patient app",
+          "title": "Finding a doctor",
+          "why": "Because most patients don't know medical specialities, symptoms sit on the home screen next to search.",
+          "image": {
+            "src": "/images/case-studies/doctalk/doctalkimages/flow-1.png",
+            "w": 1280,
+            "h": 668,
+            "alt": "Home, doctor list and booking screens with notes"
+          }
+        },
+        {
+          "tag": "Doctor + Admin app",
+          "title": "Verifying a new doctor",
+          "why": "Because the admin sees the BMDC registry result next to the uploaded certificate, approving takes one look, not a phone call.",
+          "image": {
+            "src": "/images/case-studies/doctalk/doctalkimages/flow-2.png",
+            "w": 1280,
+            "h": 648,
+            "alt": "Doctor review state and admin verification screen with notes"
+          }
+        },
+        {
+          "tag": "Admin app",
+          "title": "The \"Needs your attention\" list",
+          "why": "Because each item shows how long the oldest case has waited, admins fix what’s most urgent first.",
+          "image": {
+            "src": "/images/case-studies/doctalk/doctalkimages/flow-3.png",
+            "w": 1280,
+            "h": 828,
+            "alt": "Admin dashboard with the Needs your attention list and notes"
+          }
+        },
+        {
+          "tag": "Patient app",
+          "title": "Ordering from a prescription",
+          "why": "Because quantities come from the prescription, patients can’t order too little or too much by mistake.",
+          "image": {
+            "src": "/images/case-studies/doctalk/doctalkimages/flow-4.png",
+            "w": 1280,
+            "h": 822,
+            "alt": "Prescription, order and checkout screens with notes"
+          }
+        }
+      ]
+    },
+    {
+      "type": "details",
+      "tag": "Small details",
+      "sentence": "The small moments that make **people feel looked after.**",
+      "items": [
+        {
+          "title": "Waiting room",
+          "text": "Tells the patient the doctor is running late, so a quiet screen doesn’t feel like a broken call.",
+          "image": {
+            "src": "/images/case-studies/doctalk/doctalkimages/detail-waiting-room.png",
+            "w": 400,
+            "h": 560,
+            "alt": "Waiting room screen"
+          }
+        },
+        {
+          "title": "Refund after cancelling",
+          "text": "Tells the patient exactly where the money goes (bKash) and when (2–3 business days), so they don’t need to call support.",
+          "image": {
+            "src": "/images/case-studies/doctalk/doctalkimages/detail-refund.png",
+            "w": 400,
+            "h": 560,
+            "alt": "Appointment cancelled screen"
+          }
+        },
+        {
+          "title": "Flagged prescription",
+          "text": "Puts the medicine order on hold until a pharmacist checks it, and tells the patient why.",
+          "image": {
+            "src": "/images/case-studies/doctalk/doctalkimages/detail-flagged.png",
+            "w": 400,
+            "h": 560,
+            "alt": "Flagged prescription screen"
+          }
+        }
+      ]
+    },
+    {
+      "type": "designSystem",
+      "tag": "Design system",
+      "sentence": "One shared library behind **all three apps.**",
+      "wide": {
+        "src": "/images/case-studies/doctalk/doctalkimages/ds-colors.png",
+        "w": 1280,
+        "h": 354,
+        "alt": "Color tokens"
+      },
+      "pair": [
+        {
+          "src": "/images/case-studies/doctalk/doctalkimages/ds-type.png",
+          "w": 624,
+          "h": 340,
+          "alt": "Typography, elevation, spacing and radius"
+        },
+        {
+          "src": "/images/case-studies/doctalk/doctalkimages/ds-components.png",
+          "w": 624,
+          "h": 340,
+          "alt": "Components"
+        }
+      ]
+    },
+    {
+      "type": "screens",
+      "tag": "All screens",
+      "sentence": "**157 screens** across the patient, doctor and admin apps.",
+      "rows": [
+        {
+          "src": "/images/case-studies/doctalk/doctalkimages/marquee-1.png",
+          "w": 2671,
+          "h": 480,
+          "direction": "left"
+        },
+        {
+          "src": "/images/case-studies/doctalk/doctalkimages/marquee-2.png",
+          "w": 2987,
+          "h": 380,
+          "direction": "right"
+        }
+      ]
+    },
+    {
+      "type": "lessons",
+      "tag": "What I learned",
+      "sentence": "What I learned, and **what comes next.**",
+      "lessons": [
+        "Turning repeated patterns into components early kept three apps consistent.",
+        "Two type scales, one for mobile and one for desktop, let one design system serve phones and dashboards.",
+        "Working alone meant writing down my decisions, so the developers could build without me in the room.",
+        "Handing off to development taught me to design empty, loading and error states, not just the happy path."
+      ],
+      "nextSteps": [
+        "Test the booking and medicine order flows with patients and doctors.",
+        "Watch how many patients use symptom search vs. speciality search, and adjust the home screen.",
+        "Run an accessibility review (contrast, text size, screen readers) on the patient app."
+      ],
+      "link": {
+        "label": "View DocTalk in Figma",
+        "href": "#",
+        "icon": "figma"
+      }
+    }
+  ]
+}

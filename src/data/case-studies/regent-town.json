@@ -1,0 +1,142 @@
+{
+  "slug": "regent-town",
+  "title": "Turning a township developer’s paper sales process into one CRM",
+  "summary": "A sales CRM for Regent Town, a gated township near Dhaka. Leads move from first contact to a signed plot sale, with site visits, plot pricing, payment plans and management approval in one place.",
+  "meta": [
+    { "label": "Role", "value": "UI/UX Designer" },
+    { "label": "Sector", "value": "Real estate" },
+    { "label": "Platform", "value": "Desktop web" },
+    { "label": "Scope", "value": "Sales CRM for 10 roles" }
+  ],
+  "cover": { "src": "/images/case-studies/regent-town/cover.png", "w": 1280, "h": 720, "alt": "Regent Town CRM dashboard on a desktop monitor" },
+  "visuals": {
+    "dashboard": { "type": "image", "src": "/images/case-studies/regent-town/visual-dashboard.png", "w": 88, "h": 56, "em": 1.167 },
+    "signed-deal": { "type": "image", "src": "/images/case-studies/regent-town/visual-signed-deal.png", "w": 88, "h": 56, "em": 1.167 }
+  },
+  "sections": [
+    {
+      "type": "statement",
+      "tag": "Project overview",
+      "sentence": "Regent Town is a **sales CRM** {dashboard} that takes a township developer’s buyers from **first call to signed plot** {signed-deal} without a single paper form.",
+      "large": true
+    },
+    {
+      "type": "problemSolution",
+      "tag": "Problem & Solution",
+      "sentence": "The sales team ran **every sale on paper and Excel.** Leads **went cold** with one salesperson, payment schedules were **typed row by row** and every deal needed **six signatures.**",
+      "problems": [
+        "Leads were tracked in separate Excel sheets, so no one could see the whole pipeline.",
+        "Ten roles, from salespeople to management, needed different numbers from the same data.",
+        "Salespeople could hold more leads than they could follow up, so buyers went cold.",
+        "Payment schedules were typed out row by row, up to 48 installments, and fixed by hand to match the total.",
+        "Every plot sale needed a paper note sheet signed by six people."
+      ],
+      "solutions": [
+        "Leads are imported from Excel and move through one pipeline, from first contact to sale.",
+        "Each of the 10 roles opens to its own dashboard with only the numbers it needs.",
+        "Each salesperson has a lead quota, and untouched leads expire so another salesperson can claim them.",
+        "The payment plan generates every installment from a few inputs, so the total always adds up.",
+        "The note sheet is filled in once and sent to management, who approve or reject it in the app."
+      ],
+      "image": { "src": "/images/case-studies/regent-town/problem-solution.png", "w": 640, "h": 1116, "alt": "Regent Town dashboard and note sheet approval screens" }
+    },
+    {
+      "type": "beforeAfter",
+      "tag": "Before & after",
+      "sentence": "From **paper forms and pen circles** to **one guided screen.**",
+      "pairs": [
+        {
+          "before": { "caption": "Before · a paper note sheet, signed by six people", "image": { "src": "/images/case-studies/regent-town/before-note-sheet.png", "w": 440, "h": 600, "alt": "Paper sales note sheet with pen circles" } },
+          "after": { "caption": "After · one note sheet, approved by management in the app", "image": { "src": "/images/case-studies/regent-town/after-note-sheet.png", "w": 772, "h": 383, "alt": "Note sheet management review screen" } }
+        },
+        {
+          "before": { "caption": "Before · 48 installments typed out by hand", "image": { "src": "/images/case-studies/regent-town/before-payment-schedule.png", "w": 440, "h": 600, "alt": "Paper payment schedule with 48 installments" } },
+          "after": { "caption": "After · installments generated from the payment plan", "image": { "src": "/images/case-studies/regent-town/after-payment-schedule.png", "w": 772, "h": 383, "alt": "Created payment plan screen" } }
+        }
+      ],
+      "note": "Paper forms recreated from the client’s originals, with sample data."
+    },
+    {
+      "type": "diagram",
+      "tag": "Sales pipeline",
+      "sentence": "Two teams, **one pipeline from first contact to sale.**",
+      "image": { "src": "/images/case-studies/regent-town/pipeline.png", "w": 1280, "h": 640, "alt": "Pipeline from lead sources through telemarketing (raw lead, pending, MQL) to the sales team (MQL review, SQL, site visit, rate, payment plan, note sheet, approval, sale)" },
+      "hint": "Swipe to see the whole pipeline →"
+    },
+    {
+      "type": "role",
+      "tag": "My role",
+      "sentence": "I designed **the whole CRM** {dashboard} for Regent Town, from importing leads to **management approval.**",
+      "facts": [
+        { "label": "Role", "value": "UI/UX Designer · Antopolis" },
+        { "label": "Timeline", "value": "Started Oct 2026" },
+        { "label": "Team", "value": "Me + a project analyst" },
+        { "label": "Status", "value": "In client review" }
+      ],
+      "constraintsTitle": "What I designed around",
+      "constraints": [
+        "A project analyst led the client talks; I turned the client’s needs into flows, structure and screens.",
+        "The team already worked on paper and in Excel, so the screens keep the same fields they knew.",
+        "Ten roles share one system, and each one sees only what it needs.",
+        "Every deal has two prices: the price-list rate and the client’s negotiated rate."
+      ]
+    },
+    {
+      "type": "flows",
+      "tag": "Key flows",
+      "sentence": "Four moments where a **design decision** changed what someone does next.",
+      "items": [
+        { "tag": "Lead uploader", "title": "Importing leads from Excel", "why": "Because the team already lived in Excel, the first step brings their sheets in instead of starting from zero.", "image": { "src": "/images/case-studies/regent-town/flow-1.png", "w": 1280, "h": 722, "alt": "Raw leads and import preview screens with notes" } },
+        { "tag": "Management", "title": "Keeping leads from going cold", "why": "Because a lead with no follow-up is a lost sale, each salesperson has a quota and idle leads expire for others to claim.", "image": { "src": "/images/case-studies/regent-town/flow-2.png", "w": 1280, "h": 722, "alt": "Expired MQ leads and lead quota settings screens with notes" } },
+        { "tag": "Salesperson", "title": "From site visit to payment plan", "why": "Because every deal is negotiated, the lead page follows the real order of a sale: visit, rate, then payment.", "image": { "src": "/images/case-studies/regent-town/flow-3.png", "w": 1280, "h": 722, "alt": "Payment plan screens with notes" } },
+        { "tag": "Management", "title": "Getting management approval", "why": "Because management signs off every plot sale, the note sheet reaches them with every detail on one page.", "image": { "src": "/images/case-studies/regent-town/flow-4.png", "w": 1280, "h": 722, "alt": "Note sheet review and approval toast screens with notes" } }
+      ]
+    },
+    {
+      "type": "details",
+      "tag": "Small details",
+      "sentence": "Small details that **keep the whole team in sync.**",
+      "items": [
+        { "title": "Workload at a glance", "text": "Quota chips say On track, Near limit or Limit reached, so managers see workload without opening a report.", "image": { "src": "/images/case-studies/regent-town/detail-quota-chips.png", "w": 400, "h": 320, "alt": "Quota chips" } },
+        { "title": "History stays with the lead", "text": "Previous salespersons stay on the lead, so nothing is lost when it changes hands.", "image": { "src": "/images/case-studies/regent-town/detail-previous-salespersons.png", "w": 400, "h": 320, "alt": "Previous salespersons on a lead" } },
+        { "title": "A clear answer, right away", "text": "Approved and rejected toasts tell the salesperson the result the moment management decides.", "image": { "src": "/images/case-studies/regent-town/detail-approval-toast.png", "w": 400, "h": 320, "alt": "Approval toast" } }
+      ]
+    },
+    {
+      "type": "designSystem",
+      "tag": "Design system",
+      "sentence": "One shared library behind **every screen.**",
+      "wide": { "src": "/images/case-studies/regent-town/ds-colors.png", "w": 1280, "h": 354, "alt": "Color tokens" },
+      "pair": [
+        { "src": "/images/case-studies/regent-town/ds-type.png", "w": 624, "h": 340, "alt": "Typography, elevation, spacing and radius" },
+        { "src": "/images/case-studies/regent-town/ds-components.png", "w": 624, "h": 340, "alt": "Components" }
+      ]
+    },
+    {
+      "type": "screens",
+      "tag": "All screens",
+      "sentence": "**64 screens** across the whole sales process, from raw lead to sale.",
+      "rows": [
+        { "src": "/images/case-studies/regent-town/marquee-1.png", "w": 4716, "h": 380, "direction": "left" },
+        { "src": "/images/case-studies/regent-town/marquee-2.png", "w": 5506, "h": 380, "direction": "right" }
+      ]
+    },
+    {
+      "type": "lessons",
+      "tag": "What I learned",
+      "sentence": "What I learned, and **what comes next.**",
+      "lessons": [
+        "Designing for ten roles taught me to start from what each person decides, not from the data.",
+        "Keeping the fields the team knew from paper made the new system easier to accept.",
+        "Working from a project analyst’s brief taught me to ask questions early, before drawing screens.",
+        "Turning a six-signature paper chain into one approval showed me how much one screen can remove."
+      ],
+      "nextSteps": [
+        "Test the note sheet approval with management once the client’s feedback is in.",
+        "Track how many leads expire before anyone contacts them.",
+        "Design a mobile view for salespeople during site visits."
+      ],
+      "link": { "label": "View Regent Town in Figma", "href": "#", "icon": "figma" }
+    }
+  ]
+}
