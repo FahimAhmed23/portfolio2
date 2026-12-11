@@ -1,0 +1,128 @@
+---
+import Icon from './Icon.astro';
+import { EMAIL, FORMSPREE_ID } from '../data/site';
+import CaseImage from './case/CaseImage.astro';
+---
+<footer id="contact" class="footer">
+  <div class="footer__light" aria-hidden="true">
+    <CaseImage src="/images/bg/footer-wave.png" w={1600} h={1000} sizes="max(100vw, 900px)" />
+  </div>
+  <div class="container">
+    <div class="contact">
+      <div class="contact__intro">
+        <h2 class="contact__title split">Get in touch</h2>
+        <p class="contact__text">Have a product, a workflow, or a design question in mind? Let’s talk.</p>
+        <a class="contact__email" href={`mailto:${EMAIL}`}><Icon name="mail" size={24} />{EMAIL}</a>
+      </div>
+      <form class="contact__form reveal" style="--d:200ms" id="contact-form" data-form-id={FORMSPREE_ID} action={`https://formspree.io/f/${FORMSPREE_ID}`} method="POST">
+        <div class="contact__row">
+          <input class="field" type="text" name="name" placeholder="Full name" aria-label="Full name" required />
+          <input class="field" type="email" name="email" placeholder="Email address" aria-label="Email address" required />
+        </div>
+        <textarea class="field field--area" name="message" placeholder="Write your message" aria-label="Message" required></textarea>
+        <button class="btn btn--primary contact__submit" type="submit"><span class="contact__label">Send message</span></button>
+        <p class="contact__status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="footer__main">
+      <div class="footer__brand reveal">
+        <div class="footer__id"><img src="/images/avatar.png" alt="" width="40" height="40" /><span>Fahim Ahmed</span></div>
+        <p>Product Designer who turns messy business problems into clear, usable products.</p>
+      </div>
+      <div class="footer__col reveal" style="--d:120ms">
+        <p class="footer__head">Links</p>
+        <a href="/">Home</a><a href="/#work">Projects</a><a href="/Fahim-Ahmed-CV.pdf" target="_blank" rel="noopener">View CV</a>
+      </div>
+      <div class="footer__col reveal" style="--d:240ms">
+        <p class="footer__head">Contact</p>
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        <a href="#contact">Let’s talk</a>
+        <div class="footer__social">
+          <a href="https://www.linkedin.com/in/fahimahmeddesigner/" aria-label="LinkedIn" target="_blank" rel="noopener"><Icon name="linkedin" size={24} /></a>
+          <a href="https://www.behance.net/fahimahmed152" aria-label="Behance" target="_blank" rel="noopener"><Icon name="behance" size={24} /></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© 2026 Fahim Ahmed. Designed by Fahim Ahmed</p>
+      <p>Dhaka, Bangladesh</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { position: relative; z-index: 1; margin-top: 63px; padding-bottom: 40px; overflow: hidden; }
+  .footer__light {
+    position: absolute; inset: 0; pointer-events: none; z-index: -1; mix-blend-mode: lighten;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 45%, #000 75%, #000 92%, transparent);
+            mask-image: linear-gradient(to bottom, transparent 45%, #000 75%, #000 92%, transparent);
+  }
+  .footer__light :global(img) { position: absolute; left: 0; top: -28.52%; width: 100%; height: 129.31%; object-fit: fill; }
+
+  .contact { display: flex; gap: 80px; padding: var(--sp-contact) 0 80px; }
+  .contact__intro { width: 480px; display: flex; flex-direction: column; gap: 20px; }
+  .contact__title { font: 400 var(--fs-contact)/1.2 var(--font-display); letter-spacing: -2px; }
+  .contact__text { font: 500 18px/30px var(--font-body); color: var(--text-soft); }
+  .contact__email { display: inline-flex; align-items: center; gap: 6px; padding-top: 12px; font: 400 24px var(--font-display); letter-spacing: -0.5px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  .contact__email:hover { color: #fff; text-decoration-color: var(--blue-top); }
+  .contact__form { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+  .contact__row { display: flex; gap: 16px; }
+  .field {
+    flex: 1; height: 56px; padding: 16px 20px;
+    border-radius: 12px; border: 1px solid var(--line); background: var(--surface);
+    color: var(--text); font: 500 16px var(--font-body); outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field::placeholder { color: var(--placeholder); }
+  .field:focus { border-color: rgba(77, 141, 255, 0.6); box-shadow: 0 0 0 3px rgba(77, 141, 255, 0.15); }
+  .field--area { height: 160px; resize: none; }
+  .contact__submit { width: calc(100% - 8px); margin: 4px; }
+  .contact__submit[aria-busy='true'] { opacity: 0.75; cursor: progress; pointer-events: none; }
+  .contact__status {
+    min-height: 24px; margin-top: 4px;
+    display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center;
+    font: 500 15px var(--font-body); color: var(--text-muted);
+  }
+  .contact__status :global(.check) { flex: none; color: #3ddc84; }
+  .contact__status.is-success { color: var(--text-soft); animation: status-in 0.5s var(--ease); }
+  .contact__status.is-error { color: #ff8a73; }
+  @keyframes status-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .footer__main { display: flex; gap: 80px; padding: 64px 0; border-top: 1px solid var(--line); }
+  .footer__brand { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+  .footer__brand p { width: 400px; font: 500 16px/26px var(--font-body); color: var(--text-muted); }
+  .footer__id { display: flex; align-items: center; gap: 12px; font: 500 24px var(--font-display); letter-spacing: -0.5px; }
+  .footer__id img { width: 40px; height: 40px; border-radius: 20px; object-fit: cover; }
+  .footer__col { width: 220px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; font: 500 16px var(--font-body); color: var(--text-muted); }
+  .footer__col a { transition: color 0.2s; }
+  .footer__col a:hover { color: #fff; }
+  .footer__head { font: 600 14px var(--font-body); color: var(--text); }
+  .footer__social { display: flex; gap: 12px; padding-top: 4px; }
+
+  .footer__bottom { display: flex; justify-content: space-between; margin-top: var(--sp-footer-bottom); padding-top: 32px; font: 500 14px var(--font-body); color: rgba(181, 189, 202, 0.7); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1023px) {
+    .contact { flex-direction: column; gap: 40px; padding-bottom: 64px; }
+    .contact__intro { width: auto; max-width: 560px; }
+    .footer__main { flex-wrap: wrap; gap: 40px 64px; padding: 48px 0; }
+    .footer__brand { flex-basis: 100%; }
+    .footer__col { width: auto; }
+    /* Wave keeps its shape and sits near the bottom instead of stretching */
+    .footer__light {
+      -webkit-mask-image: linear-gradient(to bottom, transparent calc(100% - 460px), #000 calc(100% - 280px), #000 calc(100% - 40px), transparent);
+              mask-image: linear-gradient(to bottom, transparent calc(100% - 460px), #000 calc(100% - 280px), #000 calc(100% - 40px), transparent);
+    }
+    .footer__light :global(img) { top: auto; bottom: 0; left: 50%; width: max(100%, 900px); height: auto; translate: -50% calc(10% - 90px); }
+  }
+  @media (max-width: 767px) {
+    .contact__email { font-size: 20px; word-break: break-all; }
+    .contact__row { flex-direction: column; }
+    .contact__submit { width: 100%; margin: 4px 0; }
+    .footer__main { flex-direction: column; gap: 32px; }
+    .footer__brand p { width: auto; }
+    .footer__bottom { flex-direction: column; gap: 6px; }
+  }
+</style>

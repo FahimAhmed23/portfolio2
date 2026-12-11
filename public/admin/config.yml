@@ -26,6 +26,7 @@ collections:
               - { label: "Card background (export at 2x: 1220×1040)", name: background, widget: image }
               - { label: "Mockup (transparent PNG, export at 2x)", name: mockup, widget: image }
               - { label: "Mockup width in px (as in Figma, 1x)", name: mockupWidth, widget: number, value_type: int }
+              - { label: "Mockup height in px (as in Figma, 1x)", name: mockupHeight, widget: number, value_type: int }
               - { label: "Mockup top in px (distance from card top)", name: mockupTop, widget: number, value_type: int }
               - { label: "Mockup left in px (leave empty to center)", name: mockupLeft, widget: number, value_type: int, required: false }
               - { label: "Old flat preview (optional fallback)", name: fallback, widget: image, required: false }

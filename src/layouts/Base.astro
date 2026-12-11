@@ -1,0 +1,131 @@
+---
+// Shared page shell: fonts, background, contact + footer, and the motion script
+// (live clock, word-by-word blur, scroll reveals, contact form).
+import '../styles/global.css';
+import SiteFooter from '../components/SiteFooter.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  deferReveals?: boolean; // home page starts reveals after its intro
+}
+const { title, description = 'Fahim Ahmed, Product Designer.', deferReveals = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-defer-reveals={deferReveals ? '' : undefined}>
+<head>
+  <script is:inline>document.documentElement.classList.add('js');</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Manrope:wght@400;500;600&family=Outfit:wght@400;500;600&family=Urbanist:wght@500&display=swap" rel="stylesheet" />
+  <slot name="head" />
+</head>
+<body>
+  <slot />
+  <SiteFooter />
+
+  <script is:inline>
+    (() => {
+      // Live Dhaka clock
+      const timeEl = document.getElementById('dhaka-time');
+      if (timeEl) {
+        const fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Dhaka' });
+        const tick = () => { timeEl.textContent = `${fmt.format(new Date())} in Dhaka, Bangladesh`; };
+        tick(); setTimeout(() => { tick(); setInterval(tick, 1000); }, 1000 - (Date.now() % 1000));
+      }
+
+      // Split text into words so each one can blur in.
+      // Walks nested elements too; inline visuals (.visual) animate as one "word".
+      document.querySelectorAll('.split').forEach((el) => {
+        let i = 0;
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+          acceptNode: (n) => (n.nodeType === 1 && n.classList.contains('visual')) || n.nodeType === 3 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP,
+        });
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach((node) => {
+          if (node.nodeType === 1) { node.classList.add('w'); node.style.setProperty('--i', i++); return; }
+          if (node.parentElement.closest('.visual')) return;
+          const frag = document.createDocumentFragment();
+          node.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.append(part); return; }
+            const w = document.createElement('span');
+            w.className = 'w'; w.textContent = part; w.style.setProperty('--i', i++);
+            frag.append(w);
+          });
+          node.replaceWith(frag);
+        });
+      });
+
+      // Reveal on scroll
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      }), { threshold: 0.12 });
+      window.startReveals = () => {
+        document.querySelectorAll('.reveal, .split:not(.hero .split):not(.intro .split)').forEach((el) => io.observe(el));
+      };
+      if (!document.documentElement.hasAttribute('data-defer-reveals')) {
+        requestAnimationFrame(() => requestAnimationFrame(window.startReveals));
+      }
+
+      // Top bar: blurred background once the page is scrolled
+      const onScroll = () => document.documentElement.classList.toggle('is-scrolled', scrollY > 8);
+      onScroll(); addEventListener('scroll', onScroll, { passive: true });
+
+      // Mobile menu
+      const menuBtn = document.querySelector('.menu-btn');
+      const setMenu = (open) => {
+        document.documentElement.classList.toggle('menu-open', open);
+        menuBtn?.setAttribute('aria-expanded', String(open));
+        menuBtn?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        document.getElementById('mobile-menu')?.setAttribute('aria-hidden', String(!open));
+      };
+      menuBtn?.addEventListener('click', () => setMenu(!document.documentElement.classList.contains('menu-open')));
+      document.querySelectorAll('.mobile-menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+      addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+      // Contact form: "Sending…" inside the button, then a centered result message
+      const form = document.getElementById('contact-form');
+      const status = document.getElementById('form-status');
+      const submit = form?.querySelector('.contact__submit');
+      const label = submit?.querySelector('.contact__label');
+      const CHECK = '<svg class="check" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".16"/><path d="m7.5 12.5 3 3 6-6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      const show = (text, kind) => {
+        status.className = 'contact__status' + (kind ? ` is-${kind}` : '');
+        status.innerHTML = (kind === 'success' ? CHECK : '') + '<span></span>';
+        status.lastChild.textContent = text;
+      };
+      const busy = (on) => {
+        submit.setAttribute('aria-busy', String(on));
+        submit.disabled = on;
+        label.textContent = on ? 'Sending…' : 'Send message';
+      };
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (form.dataset.formId === 'YOUR_FORM_ID') { show('Form not connected yet. Add your Formspree ID in src/data/site.ts.', 'error'); return; }
+        show('', null);
+        busy(true);
+        try {
+          const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error();
+          form.reset();
+          show('Thanks! I’ll get back to you soon.', 'success');
+        } catch {
+          show('Something went wrong. Please email me directly.', 'error');
+        } finally {
+          busy(false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+
+<style>
+  body { position: relative; overflow-x: clip; }
+</style>

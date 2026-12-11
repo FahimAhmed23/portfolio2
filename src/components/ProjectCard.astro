@@ -1,15 +1,17 @@
 ---
 import fs from 'node:fs';
 import Icon from './Icon.astro';
+import CaseImage from './case/CaseImage.astro';
 
 interface Project {
   name: string;
   tags: string[];
   category: string;
-  background: string;      // card background image (610×520, export at 2x)
+  background: string;      // card background image (export at 2x: 1220×1040)
   mockup: string;          // mockup group, transparent PNG (export at 2x)
-  mockupWidth: number;     // width of the mockup in px, as in Figma
-  mockupTop: number;       // distance from card top in px, as in Figma
+  mockupWidth: number;     // mockup width in px on the 610×520 Figma card
+  mockupHeight?: number;   // mockup height in px on the Figma card
+  mockupTop: number;       // distance from card top in px
   mockupLeft?: number | null; // distance from card left in px; empty = centered
   fallback?: string;       // old flat preview, used until the layers above exist
   link: string;
@@ -17,20 +19,23 @@ interface Project {
 }
 const { project: p } = Astro.props as { project: Project };
 
+const CARD_W = 610, CARD_H = 520;
 const exists = (src?: string) => !!src && fs.existsSync(`public${src}`);
 const layered = exists(p.background) && exists(p.mockup);
+const pct = (n: number, of: number) => `${((n / of) * 100).toFixed(3)}%`;
 const centered = p.mockupLeft === null || p.mockupLeft === undefined;
-const mockStyle = `width:${p.mockupWidth}px; top:${p.mockupTop}px; ${centered ? 'left:50%; transform:translateX(-50%);' : `left:${p.mockupLeft}px;`}`;
+const mockStyle = `width:${pct(p.mockupWidth, CARD_W)};top:${pct(p.mockupTop, CARD_H)};left:${centered ? pct((CARD_W - p.mockupWidth) / 2, CARD_W) : pct(p.mockupLeft!, CARD_W)};`;
+const sizes = '(max-width: 767px) 100vw, (max-width: 1439px) 50vw, 610px';
 ---
-<a class="card" href={p.link} aria-label={`Open ${p.name}`}>
+<a class="card" href={p.link} aria-label={`Open ${p.name}`} {...(/^https?:/.test(p.link) ? { target: "_blank", rel: "noopener" } : {})}>
   {layered ? (
     <>
-      <img class="card__bg" src={p.background} alt="" width="610" height="520" loading="lazy" decoding="async" />
-      <img class="card__mockup" src={p.mockup} alt={`${p.name} screens`} style={mockStyle} loading="lazy" decoding="async" />
+      <CaseImage class="card__bg" src={p.background} w={CARD_W} h={CARD_H} sizes={sizes} />
+      <CaseImage class="card__mockup" src={p.mockup} w={p.mockupWidth} h={p.mockupHeight ?? 430} alt={`${p.name} screens`} style={mockStyle} sizes={sizes} />
       <span class="card__fade" aria-hidden="true"></span>
     </>
   ) : (
-    <img class="card__bg" src={p.fallback} alt={`${p.name} project preview`} width="610" height="520" loading="lazy" decoding="async" />
+    <CaseImage class="card__bg" src={p.fallback!} w={CARD_W} h={CARD_H} alt={`${p.name} project preview`} sizes={sizes} />
   )}
   <div class="card__bar">
     <span class="card__name">{p.name}</span>
@@ -46,20 +51,19 @@ const mockStyle = `width:${p.mockupWidth}px; top:${p.mockupTop}px; ${centered ? 
   .card {
     position: relative;
     display: block;
-    width: 610px;
-    height: 520px;
-    border-radius: 32px;
+    width: 100%;
+    aspect-ratio: 610 / 520;
+    border-radius: var(--r-card);
     border: 1px solid var(--line);
     overflow: hidden;
     background: var(--surface);
     transition: transform 0.45s var(--ease), border-color 0.45s var(--ease), box-shadow 0.45s var(--ease);
   }
   .card:hover { transform: translateY(-6px); border-color: var(--line-strong); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
-  .card.is-hidden { display: none; }
 
-  .card__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .card__mockup { position: absolute; height: auto; max-width: none; transition: transform 0.6s var(--ease); }
-  .card:hover .card__mockup { translate: 0 -6px; }
+  .card :global(.card__bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .card :global(.card__mockup) { position: absolute; height: auto; max-width: none; transition: translate 0.6s var(--ease); }
+  .card:hover :global(.card__mockup) { translate: 0 -6px; }
 
   /* Bottom blur + darken, from the design (starts at 73.75%) */
   .card__fade {
@@ -72,16 +76,28 @@ const mockStyle = `width:${p.mockupWidth}px; top:${p.mockupTop}px; ${centered ? 
 
   .card__bar {
     position: absolute;
-    left: 19px; right: 19px; bottom: 19px;
-    height: 56px;
-    display: flex; align-items: center; justify-content: space-between;
+    left: var(--card-inset); right: var(--card-inset); bottom: var(--card-inset);
+    min-height: 56px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
     padding: 12px 18px;
     border-radius: 16px;
     border: 1px solid var(--line);
     background: linear-gradient(to bottom, #2a2d33, #121417);
   }
-  .card__name { font: 500 20px/1.04 var(--font-display); letter-spacing: -0.3px; color: var(--text); }
+  .card__name { font: 500 var(--fs-card)/1.04 var(--font-display); letter-spacing: -0.3px; color: var(--text); white-space: nowrap; }
   .card__tags { display: flex; gap: 8px; }
   .card__arrow { display: flex; color: var(--text-soft); transition: transform 0.35s var(--ease), color 0.35s var(--ease); }
   .card:hover .card__arrow { transform: translate(3px, -3px); color: #fff; }
+
+  /* Laptop: slightly tighter caption */
+  @media (max-width: 1439px) { .card__bar { padding: 10px 14px; } .card__tags { gap: 6px; } }
+
+  /* Tablet: two columns are narrow, so the caption shows name + arrow only */
+  @media (max-width: 1023px) { .card__tags { display: none; } }
+
+  /* Mobile: one column; caption stays one line (name + arrow) so the work stays visible */
+  @media (max-width: 767px) {
+    .card__bar { min-height: 48px; padding: 10px 14px; border-radius: 14px; }
+    .card__arrow :global(svg) { width: 20px; height: 20px; }
+  }
 </style>

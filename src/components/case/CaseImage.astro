@@ -1,0 +1,41 @@
+---
+// Responsive image: uses the WebP sizes made by scripts/optimize-images.mjs
+// (the browser picks the smallest one that looks sharp), with the original as
+// fallback. If the original is missing, shows a labelled placeholder instead.
+import fs from 'node:fs';
+import path from 'node:path';
+interface Props { src: string; w: number; h: number; alt?: string; class?: string; eager?: boolean; sizes?: string; style?: string }
+const { src, w, h, alt = '', class: cls, eager = false, sizes = '100vw', style } = Astro.props;
+const exists = fs.existsSync(`public${src}`);
+const file = src.split('/').pop()!;
+
+let srcset = '';
+if (exists) {
+  const dir = path.dirname(`public${src}`);
+  const base = file.replace(/\.(png|jpe?g)$/i, '');
+  const re = new RegExp(`^${base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\.w(\\d+)\\.webp$`);
+  srcset = fs.readdirSync(dir)
+    .map((f) => { const m = f.match(re); return m ? { f, w: +m[1] } : null; })
+    .filter(Boolean)
+    .sort((a, b) => a!.w - b!.w)
+    .map((x) => `${path.posix.dirname(src)}/${x!.f} ${x!.w}w`)
+    .join(', ');
+}
+---
+{exists ? (
+  <img class:list={['case-img', cls]} src={src} srcset={srcset || undefined} sizes={srcset ? sizes : undefined} alt={alt} width={w} height={h} loading={eager ? 'eager' : 'lazy'} decoding="async" style={style} />
+) : (
+  <span class:list={['case-img', 'case-img--missing', cls]} style={`aspect-ratio:${w}/${h};${style ?? ''}`} role="img" aria-label={alt}>
+    <span>Export from Figma → {file}</span>
+  </span>
+)}
+
+<style>
+  .case-img { display: block; width: 100%; height: auto; }
+  .case-img--missing {
+    display: grid; place-items: center; text-align: center; padding: 8px;
+    border: 1px dashed rgba(255, 255, 255, 0.18); border-radius: inherit;
+    background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 12px, transparent 12px 24px);
+    color: var(--text-muted); font: 500 14px var(--font-body);
+  }
+</style>

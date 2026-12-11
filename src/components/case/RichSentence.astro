@@ -1,0 +1,53 @@
+---
+// Big statement sentence. **text** = highlighted (bright), {name} = inline visual.
+import CaseImage from './CaseImage.astro';
+interface Visual { type: 'image' | 'capsule' | 'apps'; src?: string; w?: number; h?: number; em?: number }
+interface Props { text: string; visuals?: Record<string, Visual>; large?: boolean }
+const { text, visuals = {}, large = false } = Astro.props;
+const parts = text.split(/(\*\*[^*]+\*\*|\{[\w-]+\})/).filter(Boolean);
+---
+<p class:list={['sentence', 'split', { 'sentence--large': large }]}>
+  {parts.map((p) => {
+    if (p.startsWith('**')) return <strong class="hi">{p.slice(2, -2)}</strong>;
+    if (p.startsWith('{')) {
+      const v = visuals[p.slice(1, -1)];
+      if (!v) return null;
+      if (v.type === 'image') return <span class="visual visual--img" style={`width:${((v.w! / v.h!) * (v.em ?? 1)).toFixed(3)}em;height:${v.em ?? 1}em`}><CaseImage src={v.src!} w={v.w!} h={v.h!} sizes="160px" /></span>;
+      if (v.type === 'capsule') return <span class="visual visual--capsule" aria-hidden="true"><span class="capsule"><span></span><span></span><i></i></span></span>;
+      if (v.type === 'apps') return <span class="visual visual--apps" aria-hidden="true">{[0, 1, 2].map((n) => <span class="app" style={`left:${(n * 0.667).toFixed(3)}em`}><i></i><i></i><i></i></span>)}</span>;
+    }
+    return p;
+  })}
+</p>
+
+<style>
+  /* Everything inside is sized in em, so visuals scale with the sentence text */
+  .sentence { font: 400 var(--fs-sentence)/1.21 var(--font-body); letter-spacing: -0.025em; color: #7d8594; }
+  .sentence--large { line-height: 1.5; letter-spacing: -0.0375em; }
+  .hi { font-weight: 500; color: var(--text); }
+  .visual { display: inline-block; vertical-align: middle; margin: -0.17em 0.04em 0; position: relative; }
+  .visual--img { height: 1em; }
+  .visual--img :global(.case-img) { width: 100%; height: 100%; object-fit: contain; }
+
+  /* Medicine capsule, built in CSS (48px design ÷ 48 = em) */
+  .visual--capsule { width: 1.77em; height: 1.08em; }
+  .capsule {
+    position: absolute; left: 50%; top: 50%; width: 1.646em; height: 0.771em;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    display: flex; border-radius: 0.385em; overflow: hidden; border: 0.7px solid rgba(255, 255, 255, 0.12);
+  }
+  .capsule span { flex: 1; box-shadow: inset 0 -0.073em 0.146em rgba(11, 26, 61, 0.35), inset 0 0.03em 0.03em rgba(255, 255, 255, 0.5); }
+  .capsule span:first-child { background: linear-gradient(to bottom, #fff, #e6ecf5 50%, #b9c4d6); }
+  .capsule span:nth-child(2) { background: linear-gradient(to bottom, #86b8ff, #4a86f5 45%, #2152c8); border-left: 0.7px solid rgba(20, 38, 89, 0.35); }
+  .capsule i { position: absolute; left: 0.19em; top: 0.1em; width: 1.23em; height: 0.117em; border-radius: 0.06em; filter: blur(0.7px); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.75) 30%, rgba(255,255,255,0.55) 70%, rgba(255,255,255,0)); }
+
+  /* Three stacked app icons, built in CSS */
+  .visual--apps { width: 2.083em; height: 1.167em; }
+  .app { position: absolute; top: 0; width: 0.75em; height: 1.167em; border-radius: 0.208em; border: 0.0625em solid #0b0c0f; background: linear-gradient(to bottom, #4d8dff, #1e5be6); }
+  .app:nth-child(2) { background: linear-gradient(to bottom, #3ddc84, #17a35a); }
+  .app:nth-child(3) { background: linear-gradient(to bottom, #b07cff, #7a3ee6); }
+  .app i { position: absolute; left: 0.104em; border-radius: 0.042em; }
+  .app i:nth-child(1) { top: 0.146em; width: 0.417em; height: 0.083em; background: rgba(255,255,255,0.85); }
+  .app i:nth-child(2) { top: 0.313em; width: 0.292em; height: 0.083em; background: rgba(255,255,255,0.5); }
+  .app i:nth-child(3) { top: 0.563em; width: 0.417em; height: 0.333em; border-radius: 0.083em; background: rgba(255,255,255,0.25); }
+</style>

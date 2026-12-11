@@ -20,14 +20,59 @@
   --font-quote: 'Urbanist', sans-serif;
 
   --container: 1280px;
+
+  /* Fluid sizes: smallest value on phones (375px) → largest on desktop (1440px+) */
+  --fs-body: clamp(15px, calc(15px + 1 * ((100vw - 375px) / 1065)), 16px);
+  --fs-title: clamp(24px, calc(24px + 8 * ((100vw - 375px) / 1065)), 32px);
+  --fs-contact: clamp(32px, calc(32px + 16 * ((100vw - 375px) / 1065)), 48px);
+  --fs-tag: clamp(12px, calc(12px + 2 * ((100vw - 375px) / 1065)), 14px);
+  --fs-intro: clamp(32px, calc(32px + 24 * ((100vw - 375px) / 1065)), 56px);
+  --fs-hero-name: clamp(24px, calc(24px + 8 * ((100vw - 375px) / 1065)), 32px);
+  --fs-hero-role: clamp(16px, calc(16px + 4 * ((100vw - 375px) / 1065)), 20px);
+  --fs-quote: clamp(22px, calc(22px + 18 * ((100vw - 375px) / 1065)), 40px);
+  --fs-card: clamp(18px, calc(18px + 2 * ((100vw - 375px) / 1065)), 20px);
+  --fs-job: clamp(18px, calc(18px + 6 * ((100vw - 375px) / 1065)), 24px);
+  --fs-job-sum: clamp(15px, calc(15px + 1 * ((100vw - 375px) / 1065)), 16px);
+  --fs-case-title: clamp(32px, calc(32px + 24 * ((100vw - 375px) / 1065)), 56px);
+  --fs-case-sum: clamp(16px, calc(16px + 2 * ((100vw - 375px) / 1065)), 18px);
+  --fs-sentence: clamp(26px, calc(26px + 22 * ((100vw - 375px) / 1065)), 48px);
+  --fs-flow-title: clamp(22px, calc(22px + 14 * ((100vw - 375px) / 1065)), 36px);
+  --fs-why: clamp(22px, calc(22px + 8 * ((100vw - 375px) / 1065)), 30px);
+  --fs-list: clamp(16px, calc(16px + 4 * ((100vw - 375px) / 1065)), 20px);
+  --fs-lesson: clamp(18px, calc(18px + 6 * ((100vw - 375px) / 1065)), 24px);
+  --fs-fact: clamp(18px, calc(18px + 6 * ((100vw - 375px) / 1065)), 24px);
+  --fs-meta: clamp(16px, calc(16px + 4 * ((100vw - 375px) / 1065)), 20px);
+  --fs-h3: clamp(22px, calc(22px + 6 * ((100vw - 375px) / 1065)), 28px);
+  --sp-section: clamp(72px, calc(72px + 88 * ((100vw - 375px) / 1065)), 160px);
+  --sp-hero-top: clamp(96px, calc(96px + 104 * ((100vw - 375px) / 1065)), 200px);
+  --sp-work: clamp(80px, calc(80px + 106 * ((100vw - 375px) / 1065)), 186px);
+  --sp-grid: clamp(20px, calc(20px + 40 * ((100vw - 375px) / 1065)), 60px);
+  --sp-contact: clamp(64px, calc(64px + 56 * ((100vw - 375px) / 1065)), 120px);
+  --sp-case-head: clamp(56px, calc(56px + 64 * ((100vw - 375px) / 1065)), 120px);
+  --sp-footer-bottom: clamp(64px, calc(64px + 122 * ((100vw - 375px) / 1065)), 186px);
+  --sp-statement: clamp(40px, calc(40px + 24 * ((100vw - 375px) / 1065)), 64px);
+  --sp-flows: clamp(72px, calc(72px + 48 * ((100vw - 375px) / 1065)), 120px);
+  --r-cover: clamp(20px, calc(20px + 20 * ((100vw - 375px) / 1065)), 40px);
+  --r-card: clamp(20px, calc(20px + 12 * ((100vw - 375px) / 1065)), 32px);
+  --card-inset: clamp(12px, calc(12px + 7 * ((100vw - 375px) / 1065)), 19px);
+  /* Side padding per range: desktop 1280 centered, laptop 48, tablet 40, mobile 20 */
+  --gutter: 48px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; }
+html, body { margin: 0; overflow-x: clip; }
+/* keep anchored sections (#work, #contact) clear of the fixed top bar */
+html { scroll-padding-top: 96px; }
+@media (max-width: 1023px) { :root { --gutter: 40px; } }
+@media (max-width: 767px)  { :root { --gutter: 20px; } }
+
 body {
-  min-width: 1920px;
-  background: var(--bg) url('/images/bg/site-texture.png') center / cover no-repeat fixed;
+  background-color: var(--bg);
+  background-image: image-set(url('/images/bg/site-texture.w1600.webp') type('image/webp'), url('/images/bg/site-texture.png') type('image/png'));
+  background-position: center; background-size: cover; background-repeat: no-repeat; background-attachment: fixed;
+  font-size: var(--fs-body);
+  overflow-x: clip;
   color: var(--text);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -37,7 +82,8 @@ a { color: inherit; text-decoration: none; }
 p, h1, h2, h3 { margin: 0; }
 button, input, textarea { font: inherit; }
 
-.container { width: var(--container); margin: 0 auto; position: relative; }
+.container { width: min(var(--container), 100% - 2 * var(--gutter)); margin: 0 auto; position: relative; }
+img { max-width: 100%; }
 
 :focus-visible { outline: 2px solid var(--blue-top); outline-offset: 3px; border-radius: 8px; }
 
@@ -99,7 +145,7 @@ button, input, textarea { font: inherit; }
   border: 1px solid rgba(255, 255, 255, 0.06);
   box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
   color: var(--text-muted);
-  font: 600 14px/1.46 var(--font-body);
+  font: 600 var(--fs-tag)/1.46 var(--font-body);
   white-space: nowrap;
 }
 .tag__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--live); box-shadow: 0 0 6px var(--live); }
