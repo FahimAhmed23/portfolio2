@@ -236,18 +236,12 @@
     },
     {
       "type": "lessons",
-      "tag": "What I learned",
-      "sentence": "What I learned, and **what comes next.**",
+      "sentence": "My learning from **this project**",
       "lessons": [
         "Turning repeated patterns into components early kept three apps consistent.",
         "Two type scales, one for mobile and one for desktop, let one design system serve phones and dashboards.",
         "Working alone meant writing down my decisions, so the developers could build without me in the room.",
         "Handing off to development taught me to design empty, loading and error states, not just the happy path."
-      ],
-      "nextSteps": [
-        "Test the booking and medicine order flows with patients and doctors.",
-        "Watch how many patients use symptom search vs. speciality search, and adjust the home screen.",
-        "Run an accessibility review (contrast, text size, screen readers) on the patient app."
       ],
       "link": {
         "label": "View DocTalk in Figma",

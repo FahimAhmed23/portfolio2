@@ -103,18 +103,12 @@
     },
     {
       "type": "lessons",
-      "tag": "What I learned",
-      "sentence": "What I learned, and **what comes next.**",
+      "sentence": "My learning from **this project**",
       "lessons": [
         "The client’s research was my starting point, not the end. Next I’d test logging with real farm workers.",
         "Learning terms like DIM, withholding period and conception rate shaped the product more than any visual choice.",
         "Linking modules, like treatment to milk log to tank, mattered more than any single screen.",
         "Designing for owners, managers and workers taught me to put each person’s daily job first."
-      ],
-      "nextSteps": [
-        "Test the milk log and sickness reporting with farm workers, including Bangla language support.",
-        "Add offline logging for farms with weak internet.",
-        "Send SMS reminders for doses and vaccinations."
       ],
       "link": { "label": "View Rakhal in Figma", "href": "https://www.figma.com/design/SCfMPdxP6vgW1uTxfqCtz7/Rakhaal?node-id=0-1&t=aIToE3sMy79iDwTG-1", "icon": "figma" }
     }

@@ -38,7 +38,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
       {study.sections.map((s: any) => (
         <section class:list={['cs', `cs--${s.type}`]}>
           <div class="cs__statement">
-            <span class="pill reveal">{s.tag}</span>
+            {s.tag && <span class="pill reveal">{s.tag}</span>}
             <RichSentence text={s.sentence} visuals={study.visuals} large={s.large} />
           </div>
 
@@ -160,10 +160,12 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
               <ol class="lessons">
                 {s.lessons.map((l: string, i: number) => <li class="reveal" style={`--d:${i * 90}ms`}><span class="num">{pad(i)}</span><span>{l}</span></li>)}
               </ol>
-              <div class="next reveal">
-                <h3>Next steps</h3>
-                <ul>{s.nextSteps.map((n: string) => <li>{n}</li>)}</ul>
-              </div>
+              {s.nextSteps?.length > 0 && (
+                <div class="next reveal">
+                  <h3>Next steps</h3>
+                  <ul>{s.nextSteps.map((n: string) => <li>{n}</li>)}</ul>
+                </div>
+              )}
               {s.link && (
                 <a class="btn btn--primary reveal" href={s.link.href} target="_blank" rel="noopener">
                   {s.link.icon === 'figma' && <Icon name="figma" size={20} />}{s.link.label}

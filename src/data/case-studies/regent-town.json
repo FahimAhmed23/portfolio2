@@ -123,18 +123,12 @@
     },
     {
       "type": "lessons",
-      "tag": "What I learned",
-      "sentence": "What I learned, and **what comes next.**",
+      "sentence": "My learning from **this project**",
       "lessons": [
         "Designing for ten roles taught me to start from what each person decides, not from the data.",
         "Keeping the fields the team knew from paper made the new system easier to accept.",
         "Working from a project analyst’s brief taught me to ask questions early, before drawing screens.",
         "Turning a six-signature paper chain into one approval showed me how much one screen can remove."
-      ],
-      "nextSteps": [
-        "Test the note sheet approval with management once the client’s feedback is in.",
-        "Track how many leads expire before anyone contacts them.",
-        "Design a mobile view for salespeople during site visits."
       ],
       "link": { "label": "View Regent Town in Figma", "href": "#", "icon": "figma" }
     }
