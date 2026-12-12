@@ -169,10 +169,11 @@ img { max-width: 100%; }
 .js .split .w {
   display: inline-block;
   opacity: 0;
-  filter: blur(12px);
+  filter: blur(8px);
   transform: translateY(0.25em);
-  transition: opacity 0.8s var(--ease), filter 0.8s var(--ease), transform 0.8s var(--ease);
-  transition-delay: calc(var(--d, 0ms) + var(--i, 0) * 55ms);
+  transition: opacity 0.5s var(--ease), filter 0.5s var(--ease), transform 0.5s var(--ease);
+  /* --step is set per sentence so any sentence finishes within ~1s (30ms max between words) */
+  transition-delay: calc(var(--d, 0ms) + var(--i, 0) * var(--step, 30ms));
 }
 .js.hero-in .hero .split .w,
 .js .intro.play .split .w,
@@ -181,9 +182,9 @@ img { max-width: 100%; }
 /* Scroll reveal: fade up with soft blur, staggered with --d */
 .js .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  filter: blur(6px);
-  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), filter 0.9s var(--ease);
+  transform: translateY(16px);
+  filter: blur(4px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease), filter 0.6s var(--ease);
   transition-delay: var(--d, 0ms);
 }
 .js .reveal.is-visible { opacity: 1; transform: none; filter: none; }

@@ -63,12 +63,14 @@ const { title, description = 'Fahim Ahmed, Product Designer.', deferReveals = fa
           });
           node.replaceWith(frag);
         });
+        // Long sentences get a tighter gap between words: whole sentence ≈ 1s
+        if (i > 1) el.style.setProperty('--step', `${Math.min(30, 500 / (i - 1)).toFixed(1)}ms`);
       });
 
       // Reveal on scroll
       const io = new IntersectionObserver((entries) => entries.forEach((e) => {
         if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
-      }), { threshold: 0.12 });
+      }), { threshold: 0.05, rootMargin: '0px 0px 8% 0px' });
       window.startReveals = () => {
         document.querySelectorAll('.reveal, .split:not(.hero .split):not(.intro .split)').forEach((el) => io.observe(el));
       };

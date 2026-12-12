@@ -25,7 +25,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
       <p class="case__summary reveal" style="--d:300ms">{study.summary}</p>
       <dl class="case__meta">
         {study.meta.map((m: any, i: number) => (
-          <div class="reveal" style={`--d:${400 + i * 90}ms`}><dt>{m.label}</dt><dd>{m.value}</dd></div>
+          <div class="reveal" style={`--d:${400 + i * 50}ms`}><dt>{m.label}</dt><dd>{m.value}</dd></div>
         ))}
       </dl>
     </header>
@@ -93,12 +93,12 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
           {s.type === 'role' && (
             <>
               <dl class="facts">
-                {s.facts.map((f: any, i: number) => <div class="reveal" style={`--d:${i * 90}ms`}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+                {s.facts.map((f: any, i: number) => <div class="reveal" style={`--d:${i * 50}ms`}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
               </dl>
               <div class="constraints">
                 <h3 class="constraints__title reveal">{s.constraintsTitle}</h3>
                 <ol class="rows">
-                  {s.constraints.map((c: string, i: number) => <li class="reveal" style={`--d:${i * 90}ms`}><span class="num">{pad(i)}</span><span>{c}</span></li>)}
+                  {s.constraints.map((c: string, i: number) => <li class="reveal" style={`--d:${i * 50}ms`}><span class="num">{pad(i)}</span><span>{c}</span></li>)}
                 </ol>
               </div>
             </>
@@ -125,7 +125,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
           {s.type === 'details' && (
             <div class="details">
               {s.items.map((d: any, i: number) => (
-                <figure class="detail reveal" style={`--d:${i * 140}ms`}>
+                <figure class="detail reveal" style={`--d:${i * 70}ms`}>
                   <div class="detail__shot"><CaseImage {...d.image} sizes="(max-width: 1023px) 320px, 400px" /></div>
                   <figcaption><strong>{d.title}</strong><span>{d.text}</span></figcaption>
                 </figure>
@@ -137,7 +137,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
             <div class="ds">
               <div class="ds__shot reveal"><CaseImage {...s.wide} sizes="(max-width: 1376px) 100vw, 1280px" /></div>
               <div class="ds__pair">
-                {s.pair.map((img: any, i: number) => <div class="ds__shot reveal" style={`--d:${i * 140}ms`}><CaseImage {...img} sizes="(max-width: 767px) 100vw, 640px" /></div>)}
+                {s.pair.map((img: any, i: number) => <div class="ds__shot reveal" style={`--d:${i * 70}ms`}><CaseImage {...img} sizes="(max-width: 767px) 100vw, 640px" /></div>)}
               </div>
             </div>
           )}
@@ -159,7 +159,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
             <>
               <ol class="lessons">
                 {s.lessons.map((l: any, i: number) => (
-                  <li class:list={['reveal', { 'lesson--challenge': typeof l !== 'string' }]} style={`--d:${i * 90}ms`}>
+                  <li class:list={['reveal', { 'lesson--challenge': typeof l !== 'string' }]} style={`--d:${i * 50}ms`}>
                     <span class="num">{pad(i)}</span>
                     {typeof l === 'string' ? <span>{l}</span> : (
                       <div class="ch">

@@ -23,7 +23,7 @@ const tabs = ['All', 'Dashboard', 'Mobile App', 'Landing page'];
     </div>
   </div>
   <div class="work__grid">
-    {projects.map((p, i) => <div class="reveal card-slot" data-category={p.category} style={`--d:${(i % 2) * 140}ms`}><ProjectCard project={p} /></div>)}
+    {projects.map((p, i) => <div class="reveal card-slot" data-category={p.category} style={`--d:${(i % 2) * 70}ms`}><ProjectCard project={p} /></div>)}
   </div>
   {moreHref && (
     <div class="work__more reveal">
