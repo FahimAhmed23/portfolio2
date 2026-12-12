@@ -18,7 +18,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
 <Base title={`${study.title.replace(/^Designing /, '')} · Fahim Ahmed`} description={study.summary}>
   <TopBar />
 
-  <main class="case">
+  <main class="case" style={study.accent ? `--why-color:${study.accent}` : undefined}>
     <header class="case__head container">
       <a class="back reveal" href="/#work"><Icon name="back" size={16} />Back to work</a>
       <h1 class="case__title split">{study.title}</h1>
@@ -109,7 +109,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
               {s.items.map((f: any, i: number) => (
                 <article class="flow">
                   <div class="flow__head">
-                    <span class="pill reveal">{f.tag}</span>
+                    {f.tag && <span class="pill reveal">{f.tag}</span>}
                     <h3 class="flow__title split"><span class="flow__num">{pad(i)}</span>  {f.title}</h3>
                     <p class="flow__why reveal" style="--d:250ms">{f.why}</p>
                   </div>
@@ -232,7 +232,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
   .flow__head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
   .flow__title { white-space: pre-wrap; font: 500 var(--fs-flow-title)/1.22 var(--font-body); letter-spacing: -0.8px; color: #f2f5f7; }
   .flow__num { color: #7d8594; }
-  .flow__why { font: 700 var(--fs-why)/1.15 'Caveat', cursive; color: #ff6b4a; }
+  .flow__why { font: 700 var(--fs-why)/1.15 'Caveat', cursive; color: var(--why-color, #ff6b4a); }
   .flow__panel { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(to bottom, #1c1e23, #121417); }
 
   /* Small details */
