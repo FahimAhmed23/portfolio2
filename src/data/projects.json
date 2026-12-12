@@ -101,6 +101,24 @@
       "link": "https://star-cineplex-hall.vercel.app/",
       "live": true,
       "mockupHeight": 430
+    },
+    {
+      "name": "Portfolio Website",
+      "tags": [
+        "Personal",
+        "Website"
+      ],
+      "category": "Landing page",
+      "background": "/images/projects/portfolio-website-bg.png",
+      "mockup": "/images/projects/portfolio-website-mockup.png",
+      "mockupWidth": 592,
+      "mockupHeight": 463,
+      "mockupTop": 49,
+      "mockupLeft": null,
+      "fallback": "/images/projects/portfolio-website.webp",
+      "link": "https://fahimahmed-five.vercel.app/",
+      "live": true,
+      "showOnHome": false
     }
   ]
 }

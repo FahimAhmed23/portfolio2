@@ -1,0 +1,18 @@
+---
+// All Projects page (/projects). Shows every card in projects.json, including ones hidden from the homepage.
+// Get in touch and the footer come from Base (SiteFooter).
+import Base from '../../layouts/Base.astro';
+import TopBar from '../../components/TopBar.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import { projects } from '../../data/projects.json';
+---
+<Base title="All Projects · Fahim Ahmed" description="Product design work by Fahim Ahmed: B2B SaaS dashboards, mobile apps and websites.">
+  <TopBar />
+  <main class="all container">
+    <ProjectGrid projects={projects} heading="All Projects" as="h1" large />
+  </main>
+</Base>
+
+<style>
+  .all { margin-top: var(--sp-case-head); }
+</style>

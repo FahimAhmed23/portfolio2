@@ -1,0 +1,94 @@
+---
+// Project cards with filter tabs. Used on the homepage (#work) and the All Projects page.
+import Icon from './Icon.astro';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  projects: any[];
+  heading: string;
+  as?: 'h1' | 'h2';      // h1 on the All Projects page, h2 on the homepage
+  large?: boolean;       // page-size title (All Projects) instead of section-size
+  moreHref?: string;     // shows the "View All" button when set
+}
+const { projects, heading, as: Tag = 'h2', large = false, moreHref } = Astro.props;
+const tabs = ['All', 'Dashboard', 'Mobile App', 'Landing page'];
+---
+<div class="pgrid" data-project-grid>
+  <div class="work__head">
+    <Tag class:list={[large ? 'page-title' : 'section-title', 'split']}>{heading}</Tag>
+    <div class="tabs reveal" style="--d:200ms" role="tablist" aria-label="Filter projects">
+      {tabs.map((t, i) => (
+        <button class="tabs__item" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-filter={t}>{t}</button>
+      ))}
+    </div>
+  </div>
+  <div class="work__grid">
+    {projects.map((p, i) => <div class="reveal card-slot" data-category={p.category} style={`--d:${(i % 2) * 140}ms`}><ProjectCard project={p} /></div>)}
+  </div>
+  {moreHref && (
+    <div class="work__more reveal">
+      <a class="btn btn--primary" href={moreHref}>View All <Icon name="arrow" /></a>
+    </div>
+  )}
+</div>
+
+<script>
+  // Filter tabs: visible cards re-enter one after another
+  document.querySelectorAll('[data-project-grid]').forEach((grid) => {
+    const tabs = grid.querySelectorAll<HTMLButtonElement>('.tabs__item');
+    const slots = grid.querySelectorAll<HTMLElement>('.card-slot');
+    tabs.forEach((tab) => tab.addEventListener('click', () => {
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      const f = tab.dataset.filter;
+      let n = 0;
+      slots.forEach((s) => {
+        const show = f === 'All' || s.dataset.category === f;
+        s.classList.toggle('is-hidden', !show);
+        if (!show) return;
+        s.classList.remove('is-visible');
+        s.style.setProperty('--d', `${n++ * 110}ms`);
+        void s.offsetWidth;
+        s.classList.add('is-visible');
+      });
+    }));
+  });
+</script>
+
+<style>
+  .work__head { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .section-title { font: 400 var(--fs-title)/1.2 var(--font-display); letter-spacing: -0.48px; color: var(--text); }
+  .page-title { font: 400 var(--fs-case-title)/1.25 var(--font-display); letter-spacing: -0.03em; color: var(--text); }
+  .tabs {
+    display: flex; gap: 2px; padding: 4px;
+    border-radius: 14px; background: #1c1e23;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+  .tabs__item {
+    height: 36px; padding: 0 18px; border-radius: 10px;
+    border: 1px solid transparent; background: transparent;
+    color: #c2c9d4; font: 500 15px/22px var(--font-body);
+    cursor: pointer; transition: color 0.2s, background 0.2s;
+  }
+  .tabs__item:hover { color: #fff; background: rgba(255, 255, 255, 0.04); }
+  .tabs__item[aria-selected='true'] {
+    color: #fff;
+    background: linear-gradient(to bottom, #4a4f58, #33373e);
+    border-color: var(--line-strong);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+  .work__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-grid); margin-top: 50px; }
+  .work__more { display: flex; justify-content: center; margin-top: 60px; }
+
+  @media (max-width: 1023px) {
+    .work__head { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tabs__item { flex: none; }
+    .work__grid { margin-top: 32px; }
+  }
+  @media (max-width: 767px) {
+    .work__grid { grid-template-columns: 1fr; }
+    .work__more .btn { width: 100%; }
+  }
+</style>
