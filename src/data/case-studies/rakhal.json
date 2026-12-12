@@ -89,7 +89,7 @@
       "wide": { "src": "/images/case-studies/Rakhal/ds-colors.png", "w": 1280, "h": 537, "alt": "Color tokens: primary green, herd states and neutrals" },
       "pair": [
         { "src": "/images/case-studies/Rakhal/ds-type.png", "w": 624, "h": 453, "alt": "Satoshi type scale" },
-        { "src": "/images/case-studies/Rakhal/ds-components.png", "w": 624, "h": 435, "alt": "Component library" }
+        { "src": "/images/case-studies/Rakhal/ds-components.png", "w": 624, "h": 453, "alt": "Component library" }
       ]
     },
     {
