@@ -236,12 +236,11 @@
     },
     {
       "type": "lessons",
-      "sentence": "My learning from **this project**",
+      "sentence": "Challenges and **what I learned**",
       "lessons": [
-        "Turning repeated patterns into components early kept three apps consistent.",
-        "Two type scales, one for mobile and one for desktop, let one design system serve phones and dashboards.",
-        "Working alone meant writing down my decisions, so the developers could build without me in the room.",
-        "Handing off to development taught me to design empty, loading and error states, not just the happy path."
+        { "title": "Mapping the full patient journey", "challenge": "I wasn’t sure how the whole journey should flow: onboarding, booking a consultation, paying, the consultation itself and what happens after. The client couldn’t describe it either.", "solution": "I went through DocTime, an existing telemedicine app in Bangladesh, as a real patient: I booked a consultation with a doctor, paid the fee and followed it to the end. From that, I drew the full user flow, shared it with the client, and once they approved it, designed the screens from it.", "learned": "When nobody can describe a flow, using a real product as a customer is the fastest way to map it." },
+        { "title": "Deciding how patients join a video consultation", "challenge": "Should the patient wait in a waiting room until the doctor joins, or should the doctor call the patient at the scheduled time, as DocTime does?", "solution": "I asked 4–5 people which they’d prefer, and most chose the waiting room, which the client wanted too. The waiting room opens 5–10 minutes before the appointment and shows whether the doctor has joined. If the doctor is late, the patient sees possible reasons and gets a notification the moment the doctor joins.", "learned": "A quick round of opinions settled the question faster than debating it." },
+        { "title": "Selling restricted medicines safely", "challenge": "Some medicines, such as sleeping pills, can’t be sold without a prescription, but patients could order without uploading one.", "solution": "I asked the client how this should work. Patients can order any medicine, with or without a prescription. When an order needs a prescription and none is attached, the pharmacist calls the patient to check it, and confirms the order only after that call.", "learned": "Some rules work better as a step a person handles behind the scenes than as a block in the app." }
       ],
       "link": {
         "label": "View DocTalk in Figma",
