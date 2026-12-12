@@ -165,10 +165,10 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
                       <div class="ch">
                         <h3 class="ch__title">{l.title}</h3>
                         <div class="ch__cols">
-                          <p><span class="ch__label">Challenge</span>{l.challenge}</p>
-                          <p><span class="ch__label">What I did</span>{l.solution}</p>
+                          <p><span class="ch__label ch__label--challenge">Challenge</span>{l.challenge}</p>
+                          <p><span class="ch__label ch__label--did">What I did</span>{l.solution}</p>
                         </div>
-                        {l.learned && <p class="ch__learned"><span class="ch__label">What I learned</span>{l.learned}</p>}
+                        {l.learned && <p class="ch__learned"><span class="ch__label ch__label--learned">What I learned</span>{l.learned}</p>}
                       </div>
                     )}
                   </li>
@@ -289,9 +289,12 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
   .ch__title { font: 500 var(--fs-lesson)/1.35 var(--font-display); letter-spacing: -0.5px; color: var(--text); }
   .ch__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px clamp(24px, 3vw, 48px); }
   .ch p { font: 400 var(--fs-body)/1.6 var(--font-body); letter-spacing: 0; color: var(--text-soft); }
-  .ch__label { display: block; margin-bottom: 4px; font: 500 13px/20px var(--font-body); color: #7d8594; }
-  .ch .ch__learned { color: var(--text-muted); }
-  .ch__learned .ch__label { display: inline; margin: 0 8px 0 0; }
+  .ch__label { display: block; margin-bottom: 4px; font: 700 clamp(19px, 1.5vw, 22px)/1.1 'Caveat', cursive; letter-spacing: 0; }
+  .ch__label--challenge { color: #fbbf24; }
+  .ch__label--did { color: #54c59c; }
+  .ch__label--learned { color: var(--blue-top); }
+  .ch .ch__learned { font: 500 var(--fs-list)/1.45 var(--font-display); letter-spacing: -0.2px; color: var(--text); }
+  .ch__learned .ch__label { display: block; margin-bottom: 4px; }
   .next { display: flex; flex-direction: column; gap: 16px; margin-top: -24px; }
   .next h3 { font: 500 var(--fs-h3) var(--font-display); letter-spacing: -1px; }
   .next ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
