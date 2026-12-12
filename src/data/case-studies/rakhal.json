@@ -116,7 +116,7 @@
         "Add offline logging for farms with weak internet.",
         "Send SMS reminders for doses and vaccinations."
       ],
-      "link": { "label": "View Rakhal in Figma", "href": "#", "icon": "figma" }
+      "link": { "label": "View Rakhal in Figma", "href": "https://www.figma.com/design/SCfMPdxP6vgW1uTxfqCtz7/Rakhaal?node-id=0-1&t=aIToE3sMy79iDwTG-1", "icon": "figma" }
     }
   ]
 }
