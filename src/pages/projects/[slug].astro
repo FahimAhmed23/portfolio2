@@ -158,7 +158,21 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
           {s.type === 'lessons' && (
             <>
               <ol class="lessons">
-                {s.lessons.map((l: string, i: number) => <li class="reveal" style={`--d:${i * 90}ms`}><span class="num">{pad(i)}</span><span>{l}</span></li>)}
+                {s.lessons.map((l: any, i: number) => (
+                  <li class:list={['reveal', { 'lesson--challenge': typeof l !== 'string' }]} style={`--d:${i * 90}ms`}>
+                    <span class="num">{pad(i)}</span>
+                    {typeof l === 'string' ? <span>{l}</span> : (
+                      <div class="ch">
+                        <h3 class="ch__title">{l.title}</h3>
+                        <div class="ch__cols">
+                          <p><span class="ch__label">Challenge</span>{l.challenge}</p>
+                          <p><span class="ch__label">What I did</span>{l.solution}</p>
+                        </div>
+                        {l.learned && <p class="ch__learned"><span class="ch__label">What I learned</span>{l.learned}</p>}
+                      </div>
+                    )}
+                  </li>
+                ))}
               </ol>
               {s.nextSteps?.length > 0 && (
                 <div class="next reveal">
@@ -270,6 +284,14 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
   .lessons li { display: flex; gap: clamp(16px, 2.2vw, 32px); padding: clamp(20px, 2.2vw, 32px) 0; border-bottom: 1px solid var(--line); font: 500 var(--fs-lesson)/1.35 var(--font-display); letter-spacing: -0.5px; color: var(--text); }
   .lessons li:first-child { border-top: 1px solid var(--line); }
   .lessons .num { width: 32px; font: 500 20px var(--font-display); color: rgba(181, 189, 202, 0.7); }
+  /* Challenge items inside the learnings section */
+  .lessons .ch { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+  .ch__title { font: 500 var(--fs-lesson)/1.35 var(--font-display); letter-spacing: -0.5px; color: var(--text); }
+  .ch__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px clamp(24px, 3vw, 48px); }
+  .ch p { font: 400 var(--fs-body)/1.6 var(--font-body); letter-spacing: 0; color: var(--text-soft); }
+  .ch__label { display: block; margin-bottom: 4px; font: 500 13px/20px var(--font-body); color: #7d8594; }
+  .ch .ch__learned { color: var(--text-muted); }
+  .ch__learned .ch__label { display: inline; margin: 0 8px 0 0; }
   .next { display: flex; flex-direction: column; gap: 16px; margin-top: -24px; }
   .next h3 { font: 500 var(--fs-h3) var(--font-display); letter-spacing: -1px; }
   .next ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
@@ -305,6 +327,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
 
   /* ---------- Tablet (768–1023) ---------- */
   @media (max-width: 1023px) {
+    .ch__cols { grid-template-columns: 1fr; }
     .case__meta { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 20px; }
     .ps { flex-direction: column; gap: 32px; }
     .ps__cards { width: 100%; }

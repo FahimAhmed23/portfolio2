@@ -77,9 +77,9 @@
       "tag": "Small details",
       "sentence": "Small details that **stop small mistakes on the farm.**",
       "items": [
-        { "title": "Withholding shows everywhere", "text": "A cow under treatment is tagged Withholding in the milk log, and her milk is sent to a separate tank.", "image": { "src": "/images/case-studies/Rakhal/detail-withholding.png", "w": 400, "h": 320, "alt": "Milk log rows with a Withholding tag" } },
-        { "title": "Red means not enough", "text": "The feed table checks each nutrient against the daily need, so gaps show before the mix is fed.", "image": { "src": "/images/case-studies/Rakhal/detail-feed-requirement.png", "w": 400, "h": 320, "alt": "Feed requirement row with red and green cells" } },
-        { "title": "Your cow, highlighted", "text": "On the national leaderboard the farmer’s own cows are highlighted, so they never have to search.", "image": { "src": "/images/case-studies/Rakhal/detail-own-cow.png", "w": 400, "h": 320, "alt": "Leaderboard with the farmer’s own cow highlighted" } }
+        { "title": "Sellable and withholding milk kept in separate tanks", "text": "Each tank fills up as milk is logged, so the farm sees its stock at a glance and milk from treated cows never mixes with milk for sale.", "image": { "src": "/images/case-studies/Rakhal/detail-milk-tanks.png", "w": 400, "h": 320, "alt": "Sellable tank and withholding tank, each showing how much milk it holds" } },
+        { "title": "Feed gaps show in red before the mix is fed", "text": "Every nutrient in a feed mix is checked against the cows’ daily need, and a red cell means the mix falls short.", "image": { "src": "/images/case-studies/Rakhal/detail-feed-requirement.png", "w": 400, "h": 320, "alt": "Feed table with the daily requirement row in red and green" } },
+        { "title": "Treated cows are flagged while milk is logged", "text": "A cow under treatment is tagged Withholding in the milk log, so workers send her milk to the withholding tank.", "image": { "src": "/images/case-studies/Rakhal/detail-withholding.png", "w": 400, "h": 320, "alt": "Milk log rows with a Withholding tag" } }
       ]
     },
     {
@@ -103,12 +103,12 @@
     },
     {
       "type": "lessons",
-      "sentence": "My learning from **this project**",
+      "sentence": "Challenges and **what I learned**",
       "lessons": [
-        "The client’s research was my starting point, not the end. Next I’d test logging with real farm workers.",
-        "Learning terms like DIM, withholding period and conception rate shaped the product more than any visual choice.",
-        "Linking modules, like treatment to milk log to tank, mattered more than any single screen.",
-        "Designing for owners, managers and workers taught me to put each person’s daily job first."
+        { "title": "Making feed calculation easy for everyone", "challenge": "The client wanted to enter how much feed they make and have the system work out the amount of every ingredient. Showing that much calculation in a way every user could follow was hard.", "solution": "Over several meetings with the client we compared ways to show it, and settled on a table, a format the farm already found easy. Each ingredient gets one row with its amount, nutrients and cost, with the totals underneath.", "learned": "The clearest design was a format users already knew, not a new one." },
+        { "title": "Making milk stock feel live", "challenge": "The client wanted to see their milk stock as if it were live, not as a list of numbers.", "solution": "After talking it through with them and comparing farm SaaS products from India, I showed the milk filling a tank, so stock looks like the real tanks in the shed and reads at a glance.", "learned": "A picture taken from the real world can explain a number faster than the number itself." },
+        { "title": "Keeping every cow’s health plan on track", "challenge": "Owners needed to know which health task was due on which day, so no step of a cow’s plan was missed, and to keep an eye on sick cows at all times.", "solution": "I sat with a client who runs his own farm and went through their whole health routine: how they plan it today and every step they follow. From that, I designed health plans as reusable templates built in three steps. Applying one to a group of cows creates dated tasks in the Task Hub, and a Sick Bay keeps sick cows and their next doses in view.", "learned": "Understanding the real process first stopped me from designing the wrong one." },
+        { "title": "A finance module with no payments in it", "challenge": "The client wanted all their money in one place, but no payment happens inside the app.", "solution": "I planned the module to collect amounts automatically from other modules whenever someone enters a cost or a sale, let users add entries by hand, and ask for the farm’s current funds on first use, so the balance always matches their real money.", "learned": "Planning where the data comes from mattered more than how the screen looks." }
       ],
       "link": { "label": "View Rakhal in Figma", "href": "https://www.figma.com/design/SCfMPdxP6vgW1uTxfqCtz7/Rakhaal?node-id=0-1&t=aIToE3sMy79iDwTG-1", "icon": "figma" }
     }
