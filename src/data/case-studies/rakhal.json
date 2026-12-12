@@ -1,0 +1,122 @@
+{
+  "slug": "rakhal",
+  "title": "Turning a dairy farm’s notebooks into one live system",
+  "summary": "A farm management web app for Rakhal, a dairy business in Bangladesh. Owners, managers and workers record cattle, milk, health, feed and money in one place, and see the whole farm at a glance.",
+  "accent": "#54C59C",
+  "meta": [
+    { "label": "Role", "value": "Product Designer (solo)" },
+    { "label": "Sector", "value": "Dairy farming" },
+    { "label": "Platform", "value": "Desktop web" },
+    { "label": "Timeline", "value": "Sept – Dec 2025" }
+  ],
+  "cover": { "src": "/images/case-studies/Rakhal/cover.png", "w": 1280, "h": 720, "alt": "Rakhal farm dashboard on a desktop monitor" },
+  "visuals": {
+    "dashboard": { "type": "image", "src": "/images/case-studies/Rakhal/visual-dashboard.png", "w": 88, "h": 56, "em": 1.167 }
+  },
+  "sections": [
+    {
+      "type": "statement",
+      "tag": "Project overview",
+      "sentence": "Rakhal is a **dairy farm system** {dashboard} that replaces notebooks and guesswork with **one clear picture of the farm.**",
+      "large": true
+    },
+    {
+      "type": "problemSolution",
+      "tag": "Problem & Solution",
+      "sentence": "The farm ran on **notebooks and memory.** Milk was added up **by hand,** milk from sick cows could **reach the sale tank,** and feed was mixed **by habit.**",
+      "problems": [
+        "The owner had no single view of production, herd status and money.",
+        "Each cow’s breeding, treatment and yield history was spread across notebooks.",
+        "Milk from four sessions a day was logged on paper and totalled by hand.",
+        "Treatments were missed, and milk from treated cows could still be sold.",
+        "Feed, the farm’s biggest cost, was mixed by habit with no cost per group of cows."
+      ],
+      "solutions": [
+        "A dashboard that answers the owner’s morning questions on one screen.",
+        "A cow profile with Overview, Reproduction, Health, Finance and Ancestry tabs.",
+        "A spreadsheet-style milk log with live totals per cow, shed and tank.",
+        "A Sick Bay with dose times and a withholding period that keeps milk out of sale.",
+        "A Feed Formulator that shows nutrition, cost per cow and a Balance Score."
+      ],
+      "image": { "src": "/images/case-studies/Rakhal/problem-solution.png", "w": 640, "h": 1116, "alt": "Rakhal dashboard on a desktop monitor" }
+    },
+    {
+      "type": "role",
+      "tag": "My role",
+      "sentence": "I designed **the whole product** {dashboard} for Rakhal, from a list of farm needs to a 53-screen system that is now **in development.**",
+      "facts": [
+        { "label": "Role", "value": "Product Designer" },
+        { "label": "Timeline", "value": "Sept – Dec 2025" },
+        { "label": "Team", "value": "Solo project" },
+        { "label": "Status", "value": "In development" }
+      ],
+      "constraintsTitle": "What I designed around",
+      "constraints": [
+        "The client came with a clear brief backed by their own research, so I turned their list of needs into flows, structure and screens.",
+        "Owners, managers and workers use the same system for different jobs, so each one sees their daily work first.",
+        "Workers record data in the shed every day, so logging had to be fast and hard to get wrong.",
+        "The client wanted farmers to compare cows nationally, so the leaderboard ranks every cow by one quality score (AQR)."
+      ]
+    },
+    {
+      "type": "flows",
+      "tag": "Key flows",
+      "sentence": "**Seven needs** from the client’s brief, and **the screen that answers each one.**",
+      "items": [
+        { "title": "One place to see everything", "why": "“We need one place to see everything.”", "image": { "src": "/images/case-studies/Rakhal/flow-1.png", "w": 1280, "h": 722, "alt": "Dashboard and livestock state screens with notes" } },
+        { "title": "Every cow’s full story", "why": "“We need to see every cow’s full details.”", "image": { "src": "/images/case-studies/Rakhal/flow-2.png", "w": 1280, "h": 722, "alt": "Cattle details overview and reproduction screens with notes" } },
+        { "title": "Recording milk without mistakes", "why": "“We need to record milk every day without mistakes.”", "image": { "src": "/images/case-studies/Rakhal/flow-3.png", "w": 1280, "h": 722, "alt": "Milk log and withholding rows with notes" } },
+        { "title": "Sick cows, and milk that never gets sold", "why": "“We need to track sick cows and their treatments, and make sure their milk never gets sold.”", "image": { "src": "/images/case-studies/Rakhal/flow-4.png", "w": 1280, "h": 722, "alt": "Healthcare sick bay and log treatment screens with notes" } },
+        { "title": "Vaccinations that plan themselves", "why": "“We need to plan vaccinations, not remember them.”", "image": { "src": "/images/case-studies/Rakhal/flow-5.png", "w": 1280, "h": 722, "alt": "Health plan list and create health plan screens with notes" } },
+        { "title": "Feed cost per cow, not per guess", "why": "“We need to calculate our feed and its cost, so we know what we spend on which cows and can cut costs while getting more milk.”", "image": { "src": "/images/case-studies/Rakhal/flow-6.png", "w": 1280, "h": 722, "alt": "Feed formulator and feed details screens with notes" } },
+        { "title": "A national benchmark for every cow", "why": "“We want farmers to compare and compete.”", "image": { "src": "/images/case-studies/Rakhal/flow-7.png", "w": 1280, "h": 722, "alt": "Star cow and top farm leaderboard screens with notes" } }
+      ]
+    },
+    {
+      "type": "details",
+      "tag": "Small details",
+      "sentence": "Small details that **stop small mistakes on the farm.**",
+      "items": [
+        { "title": "Withholding shows everywhere", "text": "A cow under treatment is tagged Withholding in the milk log, and her milk is sent to a separate tank.", "image": { "src": "/images/case-studies/Rakhal/detail-withholding.png", "w": 400, "h": 320, "alt": "Milk log rows with a Withholding tag" } },
+        { "title": "Red means not enough", "text": "The feed table checks each nutrient against the daily need, so gaps show before the mix is fed.", "image": { "src": "/images/case-studies/Rakhal/detail-feed-requirement.png", "w": 400, "h": 320, "alt": "Feed requirement row with red and green cells" } },
+        { "title": "Your cow, highlighted", "text": "On the national leaderboard the farmer’s own cows are highlighted, so they never have to search.", "image": { "src": "/images/case-studies/Rakhal/detail-own-cow.png", "w": 400, "h": 320, "alt": "Leaderboard with the farmer’s own cow highlighted" } }
+      ]
+    },
+    {
+      "type": "designSystem",
+      "tag": "Design system",
+      "sentence": "One shared library behind **every screen.**",
+      "wide": { "src": "/images/case-studies/Rakhal/ds-colors.png", "w": 1280, "h": 537, "alt": "Color tokens: primary green, herd states and neutrals" },
+      "pair": [
+        { "src": "/images/case-studies/Rakhal/ds-type.png", "w": 624, "h": 453, "alt": "Satoshi type scale" },
+        { "src": "/images/case-studies/Rakhal/ds-components.png", "w": 624, "h": 435, "alt": "Component library" }
+      ]
+    },
+    {
+      "type": "screens",
+      "tag": "All screens",
+      "sentence": "**53 screens** across the whole farm, from the first cow to the last taka.",
+      "rows": [
+        { "src": "/images/case-studies/Rakhal/marquee-1.png", "w": 4716, "h": 380, "direction": "left" },
+        { "src": "/images/case-studies/Rakhal/marquee-2.png", "w": 5506, "h": 380, "direction": "right" }
+      ]
+    },
+    {
+      "type": "lessons",
+      "tag": "What I learned",
+      "sentence": "What I learned, and **what comes next.**",
+      "lessons": [
+        "The client’s research was my starting point, not the end. Next I’d test logging with real farm workers.",
+        "Learning terms like DIM, withholding period and conception rate shaped the product more than any visual choice.",
+        "Linking modules, like treatment to milk log to tank, mattered more than any single screen.",
+        "Designing for owners, managers and workers taught me to put each person’s daily job first."
+      ],
+      "nextSteps": [
+        "Test the milk log and sickness reporting with farm workers, including Bangla language support.",
+        "Add offline logging for farms with weak internet.",
+        "Send SMS reminders for doses and vaccinations."
+      ],
+      "link": { "label": "View Rakhal in Figma", "href": "https://www.figma.com/design/SCfMPdxP6vgW1uTxfqCtz7/Rakhaal?node-id=0-1&t=aIToE3sMy79iDwTG-1", "icon": "figma" }
+    }
+  ]
+}
