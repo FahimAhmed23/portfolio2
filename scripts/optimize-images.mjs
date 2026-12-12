@@ -27,7 +27,9 @@ for (const file of files) {
   const base = file.replace(/\.(png|jpe?g)$/i, '');
   const { width } = await sharp(file).metadata();
   const targets = WIDTHS.filter((w) => w < width);
-  if (!targets.length || targets[targets.length - 1] < width) targets.push(Math.min(width, 3840));
+  // Always keep a full-width copy so very wide images (like the screen marquees) stay sharp.
+  // WebP can't go beyond 16383px, so cap there.
+  if (!targets.length || targets[targets.length - 1] < width) targets.push(Math.min(width, 16383));
   for (const w of [...new Set(targets)]) {
     const out = `${base}.w${w}.webp`;
     if (fs.existsSync(out) && fs.statSync(out).mtimeMs >= srcTime) continue;
