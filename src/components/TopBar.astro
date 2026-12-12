@@ -1,8 +1,9 @@
 ---
 import Icon from './Icon.astro';
-interface Props { animate?: boolean }
-const { animate = false } = Astro.props;
+interface Props { animate?: boolean; home?: boolean } // home: show a Home link (All Projects and case study pages)
+const { animate = false, home = false } = Astro.props;
 const links = [
+  ...(home ? [{ label: 'Home', href: '/' }] : []),
   { label: 'Projects', href: '/#work' },
   { label: 'View CV', href: '/Fahim-Ahmed-CV.pdf', newTab: true },
   { label: 'Contact', href: '#contact' },

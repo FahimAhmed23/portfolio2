@@ -16,7 +16,7 @@ const { study } = Astro.props as { study: any };
 const pad = (n: number) => String(n + 1).padStart(2, '0');
 ---
 <Base title={`${study.title.replace(/^Designing /, '')} · Fahim Ahmed`} description={study.summary}>
-  <TopBar />
+  <TopBar home />
 
   <main class="case" style={study.accent ? `--why-color:${study.accent}` : undefined}>
     <header class="case__head container">
